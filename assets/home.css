@@ -40,3 +40,149 @@ body{background:#F5F6F1}
 .page-bg > *{position:relative}
 .band{background:rgba(238,240,234,.75);border-top:1px solid #E2E5DC;border-bottom:1px solid #E2E5DC;margin:0 -100vmax;padding:56px 100vmax}
 .page-bg{background:transparent !important}
+
+/* Hero Container & Columns */
+div[data-testid="stHorizontalBlock"]:has(.home-hero-left) {
+  max-width: 1200px !important;
+  margin: 40px auto 0 !important;
+  padding: 0 32px !important;
+  align-items: center !important;
+  gap: 56px !important;
+}
+
+/* Hero Action Buttons */
+div[data-testid="stHorizontalBlock"]:has(.hero-cta-btn) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 22px !important;
+  margin-top: 6px !important;
+  width: auto !important;
+}
+div[data-testid="stHorizontalBlock"]:has(.hero-cta-btn) > div[data-testid="column"] {
+  width: auto !important;
+  flex: 0 0 auto !important;
+  padding: 0 !important;
+}
+.hero-cta-btn div[data-testid="stPageLink"],
+.hero-cta-btn div[data-testid="stPageLink"] a,
+.hero-cta-btn [data-testid="stPageLink-NavLink"] {
+  background: #C6F24E !important;
+  color: #0F1B15 !important;
+  font-weight: 700 !important;
+  font-size: 17px !important;
+  padding: 18px 30px !important;
+  border-radius: 14px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  box-shadow: 0 1px 0 #0F1B15 !important;
+  border: none !important;
+  text-decoration: none !important;
+  width: auto !important;
+  cursor: pointer !important;
+}
+.hero-cta-btn div[data-testid="stPageLink"] a p,
+.hero-cta-btn [data-testid="stPageLink-NavLink"] p,
+.hero-cta-btn div[data-testid="stPageLink"] a span {
+  color: #0F1B15 !important;
+  font-weight: 700 !important;
+  font-size: 17px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+.hero-cta-btn div[data-testid="stPageLink"] a:hover {
+  background: #B6E63B !important;
+}
+
+/* Hero Example Link */
+.hero-example-btn div[data-testid="stPageLink"],
+.hero-example-btn div[data-testid="stPageLink"] a,
+.hero-example-btn [data-testid="stPageLink-NavLink"] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-weight: 600 !important;
+  font-size: 15px !important;
+  border-bottom: 1px solid #0F1B15 !important;
+  padding-bottom: 2px !important;
+  border-radius: 0 !important;
+  color: #0F1B15 !important;
+  width: auto !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+}
+.hero-example-btn div[data-testid="stPageLink"] a p,
+.hero-example-btn [data-testid="stPageLink-NavLink"] p,
+.hero-example-btn div[data-testid="stPageLink"] a span {
+  color: #0F1B15 !important;
+  font-weight: 600 !important;
+  font-size: 15px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+.hero-example-btn div[data-testid="stPageLink"] a:hover {
+  background: transparent !important;
+}
+
+/* Slim Tools Line */
+div[data-testid="stHorizontalBlock"]:has(.hero-tool-btn) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px 14px !important;
+  flex-wrap: wrap !important;
+  margin-top: 6px !important;
+  width: auto !important;
+}
+div[data-testid="stHorizontalBlock"]:has(.hero-tool-btn) > div[data-testid="column"] {
+  width: auto !important;
+  flex: 0 0 auto !important;
+  padding: 0 !important;
+}
+.hero-tool-btn button,
+.hero-tool-btn button[data-testid="baseButton-secondary"] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: #0F1B15 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+}
+.hero-tool-btn button p,
+.hero-tool-btn button [data-testid="stMarkdownContainer"] p {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: #0F1B15 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.4 !important;
+  white-space: nowrap !important;
+}
+.hero-tool-btn button:hover p {
+  text-decoration: underline !important;
+}
+.hero-tool-btn:not(:last-child)::after {
+  content: " · ";
+  color: #4A554F;
+  margin-left: 14px;
+}
+
+@media (max-width: 900px) {
+  div[data-testid="stHorizontalBlock"]:has(.home-hero-left) {
+    flex-direction: column !important;
+    gap: 32px !important;
+  }
+  div[data-testid="stHorizontalBlock"]:has(.home-hero-left) > div[data-testid="column"] {
+    width: 100% !important;
+    flex: 1 1 100% !important;
+  }
+}

@@ -169,30 +169,204 @@ div[data-testid="stHorizontalBlock"]:has(.hdr-nav) [data-testid="stVerticalBlock
   box-shadow: none !important;
 }
 
-.hdr-nav {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 34px;
-  flex-wrap: nowrap;
+/* Header Logo */
+.hdr-logo-wrap div[data-testid="stPageLink"] {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  width: auto !important;
 }
-.hdr-nav a {
-  font-size: 15px !important;
-  font-weight: 500 !important;
-  line-height: 1 !important;
+.hdr-logo-wrap div[data-testid="stPageLink"] a,
+.hdr-logo-wrap [data-testid="stPageLink-NavLink"] {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
   text-decoration: none !important;
-  color: #4A554F !important;
-  transition: color 0.15s ease;
+  cursor: pointer !important;
+  width: auto !important;
   white-space: nowrap !important;
 }
-.hdr-nav a:hover {
-  color: #0F1B15 !important;
+.hdr-logo-wrap div[data-testid="stPageLink"] a::before,
+.hdr-logo-wrap [data-testid="stPageLink-NavLink"]::before {
+  content: "k" !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 10px !important;
+  background: #0F1B15 !important;
+  color: #C6F24E !important;
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  flex-shrink: 0 !important;
 }
-.hdr-nav a.active {
+.hdr-logo-wrap div[data-testid="stPageLink"] a p,
+.hdr-logo-wrap [data-testid="stPageLink-NavLink"] p,
+.hdr-logo-wrap div[data-testid="stPageLink"] a span {
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: #0F1B15 !important;
+  white-space: nowrap !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+.hdr-logo-wrap div[data-testid="stPageLink"] a:hover {
+  background: transparent !important;
+}
+
+/* Header Nav Menu Links */
+div[data-testid="stHorizontalBlock"]:has(.hdr-nav) div[data-testid="stHorizontalBlock"]:has(.hdr-nav-box) {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 34px !important;
+  width: auto !important;
+  margin: 0 auto !important;
+}
+div[data-testid="stHorizontalBlock"]:has(.hdr-nav) div[data-testid="stHorizontalBlock"]:has(.hdr-nav-box) > div[data-testid="column"] {
+  width: auto !important;
+  min-width: 0 !important;
+  flex: 0 0 auto !important;
+  padding: 0 !important;
+}
+.hdr-nav-box {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+}
+.hdr-nav-box div[data-testid="stPageLink"],
+.hdr-nav-box div[data-testid="stPageLink"] a,
+.hdr-nav-box [data-testid="stPageLink-NavLink"] {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  color: #4A554F !important;
+  white-space: nowrap !important;
+  text-decoration: none !important;
+  transition: color 0.15s ease !important;
+  width: auto !important;
+  cursor: pointer !important;
+}
+.hdr-nav-box div[data-testid="stPageLink"] a p,
+.hdr-nav-box [data-testid="stPageLink-NavLink"] p,
+.hdr-nav-box div[data-testid="stPageLink"] a span {
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  color: #4A554F !important;
+  white-space: nowrap !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  transition: color 0.15s ease !important;
+}
+.hdr-nav-box div[data-testid="stPageLink"] a:hover,
+.hdr-nav-box [data-testid="stPageLink-NavLink"]:hover,
+.hdr-nav-box div[data-testid="stPageLink"] a:hover p,
+.hdr-nav-box [data-testid="stPageLink-NavLink"]:hover p {
+  color: #0F1B15 !important;
+  background: transparent !important;
+}
+.hdr-link-active div[data-testid="stPageLink"] a,
+.hdr-link-active [data-testid="stPageLink-NavLink"],
+.hdr-link-active div[data-testid="stPageLink"] a p,
+.hdr-link-active [data-testid="stPageLink-NavLink"] p {
   color: #0F1B15 !important;
   font-weight: 600 !important;
   border-bottom: 2px solid #0F1B15 !important;
   padding-bottom: 4px !important;
+}
+.fallback-nav-link {
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  color: #4A554F !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+}
+.hdr-link-active .fallback-nav-link {
+  color: #0F1B15 !important;
+  font-weight: 600 !important;
+  border-bottom: 2px solid #0F1B15 !important;
+  padding-bottom: 4px !important;
+}
+
+/* Footer */
+.kd-footer-wrapper {
+  border-top: 1px solid #E2E5DC !important;
+  max-width: 1200px !important;
+  margin: 48px auto 0 !important;
+  padding: 24px 32px !important;
+  background: transparent !important;
+}
+.kd-footer-wrapper .footer-left {
+  font-size: 13px !important;
+  color: #4A554F !important;
+}
+.kd-footer-wrapper .footer-right {
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 16px !important;
+}
+div[data-testid="stHorizontalBlock"]:has(.footer-right) div[data-testid="stHorizontalBlock"] {
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 16px !important;
+  width: auto !important;
+  margin-left: auto !important;
+}
+div[data-testid="stHorizontalBlock"]:has(.footer-right) div[data-testid="stHorizontalBlock"] > div[data-testid="column"] {
+  width: auto !important;
+  flex: 0 0 auto !important;
+  padding: 0 !important;
+}
+.kd-footer-wrapper div[data-testid="stPageLink"],
+.kd-footer-wrapper div[data-testid="stPageLink"] a,
+.kd-footer-wrapper [data-testid="stPageLink-NavLink"] {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-size: 13px !important;
+  color: #4A554F !important;
+  white-space: nowrap !important;
+  text-decoration: underline !important;
+  text-underline-offset: 2px !important;
+  width: auto !important;
+  cursor: pointer !important;
+}
+.kd-footer-wrapper div[data-testid="stPageLink"] a p,
+.kd-footer-wrapper [data-testid="stPageLink-NavLink"] p,
+.kd-footer-wrapper div[data-testid="stPageLink"] a span {
+  font-size: 13px !important;
+  color: #4A554F !important;
+  white-space: nowrap !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 2px !important;
+}
+.kd-footer-wrapper div[data-testid="stPageLink"] a:hover,
+.kd-footer-wrapper div[data-testid="stPageLink"] a:hover p {
+  color: #0F1B15 !important;
+  background: transparent !important;
 }
 
 /* Header Language pill */
@@ -657,12 +831,13 @@ div[data-testid="stProgress"] > div > div > div {
     flex: 0 0 100% !important;
     margin-top: 8px !important;
   }
+  div[data-testid="stHorizontalBlock"]:has(.hdr-nav) div[data-testid="stHorizontalBlock"]:has(.hdr-nav-box),
   .hdr-nav {
     justify-content: flex-start !important;
     gap: 20px !important;
     overflow-x: auto !important;
     padding-bottom: 4px !important;
-    -webkit-overflow-scrolling: touch;
+    -webkit-overflow-scrolling: touch !important;
   }
 }
 
@@ -686,6 +861,23 @@ def page_setup():
         pass
     st.markdown(CSS,unsafe_allow_html=True)
 
+def safe_page_link(page: str, label: str | None = None, icon: str | None = None, disabled: bool = False, use_container_width: bool | None = None):
+    """Safely render st.page_link with fallback for test runners."""
+    try:
+        return st.page_link(page, label=label, icon=icon, disabled=disabled, use_container_width=use_container_width)
+    except Exception:
+        if label:
+            target_name = page.replace(".py", "").split("/")[-1].replace("1_", "").replace("2_", "").replace("3_", "").replace("4_", "").replace("5_", "").replace("6_", "")
+            href = "/" if page == "app.py" else f"/{target_name}"
+            st.markdown(f'<a href="{href}" target="_self" class="fallback-nav-link">{label}</a>', unsafe_allow_html=True)
+
+def safe_switch_page(page: str):
+    """Safely call st.switch_page."""
+    try:
+        st.switch_page(page)
+    except Exception:
+        pass
+
 def _toggle_language():
     """Switch between English and Hindi before page text is rendered."""
     st.session_state.language = "हिं" if st.session_state.get("language", "EN") == "EN" else "EN"
@@ -698,25 +890,27 @@ def header(active=""):
     col_logo, col_nav, col_lang = st.columns([2.2, 6.0, 1.6], vertical_alignment="center", gap="small")
 
     with col_logo:
-        st.markdown(
-            '<a href="/" target="_self" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0F1B15; white-space: nowrap;">'
-            '<span style="width: 34px; height: 34px; border-radius: 10px; background: #0F1B15; display: grid; place-items: center; color: #C6F24E; font-family: \'Space Grotesk\', sans-serif; font-size: 20px; font-weight: 700; line-height: 1; flex-shrink: 0;">k</span>'
-            '<span class="sg" style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap;">kreditly</span>'
-            '</a>',
-            unsafe_allow_html=True,
-        )
+        st.markdown('<div class="hdr-logo-wrap">', unsafe_allow_html=True)
+        safe_page_link("app.py", label="kreditly")
+        st.markdown('</div>', unsafe_allow_html=True)
 
     with col_nav:
-        def _act(k): return 'class="active"' if active == k else ''
-        st.markdown(
-            f'<nav class="hdr-nav">'
-            f'<a href="/Check_Eligibility" target="_self" {_act("check")}>{t("nav_check")}</a>'
-            f'<a href="/Tools" target="_self" {_act("tools")}>{t("nav_tools")}</a>'
-            f'<a href="/Guide" target="_self" {_act("guide")}>{t("nav_guide")}</a>'
-            f'<a href="/Sample_Cases" target="_self" {_act("samples")}>{t("nav_samples")}</a>'
-            f'</nav>',
-            unsafe_allow_html=True,
-        )
+        st.markdown('<div class="hdr-nav">', unsafe_allow_html=True)
+        nav_items = [
+            ("home", "app.py", t("nav_home")),
+            ("check", "pages/1_Check_Eligibility.py", t("nav_check")),
+            ("tools", "pages/4_Tools.py", t("nav_tools")),
+            ("guide", "pages/5_Guide.py", t("nav_guide")),
+            ("samples", "pages/2_Sample_Cases.py", t("nav_samples")),
+        ]
+        sub_cols = st.columns(5, gap="small", vertical_alignment="center")
+        for (key, page, label), scol in zip(nav_items, sub_cols):
+            with scol:
+                cls = "hdr-link-active" if active == key else "hdr-link"
+                st.markdown(f'<div class="hdr-nav-box {cls}">', unsafe_allow_html=True)
+                safe_page_link(page, label=label)
+                st.markdown('</div>', unsafe_allow_html=True)
+        st.markdown('</div>', unsafe_allow_html=True)
 
     with col_lang:
         cls_lang = "lang-en" if cur_lang == "EN" else "lang-hi"
@@ -787,16 +981,19 @@ def render_running_emi(loan_amount: float, rate: float, tenure_months: int):
         unsafe_allow_html=True,
     )
 def footer():
-    st.markdown(
-        f'<footer class="kd-footer" style="border-top: 1px solid #E2E5DC; max-width: 1200px; margin: 48px auto 0; padding: 24px 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; font-size: 13px; color: #4A554F; background: transparent !important;">'
-        f'<div>{t("footer_built_by")}</div>'
-        f'<div style="display: flex; gap: 16px;">'
-        f'<a href="/Model_Insights" target="_self" style="color: #4A554F; text-decoration: underline; text-underline-offset: 2px;">{t("footer_how_models_work")}</a>'
-        f'<a href="/About" target="_self" style="color: #4A554F; text-decoration: underline; text-underline-offset: 2px;">{t("footer_about_privacy")}</a>'
-        f'</div>'
-        f'</footer>',
-        unsafe_allow_html=True,
-    )
+    st.markdown('<div class="kd-footer-wrapper">', unsafe_allow_html=True)
+    f_col1, f_col2 = st.columns([1, 1], vertical_alignment="center")
+    with f_col1:
+        st.markdown(f'<div class="footer-left">{t("footer_built_by")}</div>', unsafe_allow_html=True)
+    with f_col2:
+        st.markdown('<div class="footer-right">', unsafe_allow_html=True)
+        sub1, sub2 = st.columns(2, gap="small", vertical_alignment="center")
+        with sub1:
+            safe_page_link("pages/3_Model_Insights.py", label=t("footer_how_models_work"))
+        with sub2:
+            safe_page_link("pages/6_About.py", label=t("footer_about_privacy"))
+        st.markdown('</div>', unsafe_allow_html=True)
+    st.markdown('</div>', unsafe_allow_html=True)
 
 def render_feedback(key: str):
     """Render a lightweight 'Was this helpful?' feedback widget with no tracking."""

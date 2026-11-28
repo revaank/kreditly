@@ -15,7 +15,7 @@ header("tools")
 st.markdown('<div class="results-outer-wrapper">', unsafe_allow_html=True)
 page_intro(t("tools_eyebrow") if "tools_eyebrow" in t.__globals__["EN"] else "TOOLS", t("tools_title"), t("tools_subtitle"))
 
-tab_param = str(st.query_params.get("tab", "")).lower()
+tab_param = str(st.session_state.pop("tools_tab", None) or st.query_params.get("tab", "")).lower()
 tab_order = ["compare", "prepay", "safety", "rejected"]
 if tab_param in ["prepay", "safety", "rejected"]:
     tab_order.remove(tab_param)
