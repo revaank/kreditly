@@ -852,6 +852,43 @@ button[data-testid="stBaseButton-pillsActive"]{background:#F1F9DF !important;bor
 button[data-testid="stBaseButton-pills"] p, button[data-testid="stBaseButton-pillsActive"] p, button[data-testid="stBaseButton-pills"] [data-testid="stMarkdownContainer"], button[data-testid="stBaseButton-pillsActive"] [data-testid="stMarkdownContainer"]{margin:0 !important;padding:0 !important;line-height:1 !important;font-size:14px !important;color:#0F1B15 !important;text-decoration:none !important;display:flex !important;align-items:center !important;}
 button[data-testid="stBaseButton-pillsActive"] p{font-weight:600 !important;}
 button[data-testid="stBaseButton-primary"], button[data-testid="stBaseButton-primary"] p{color:#0F1B15 !important;}
+
+/* --- header (page links) --- */
+div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap) a[data-testid="stPageLink-NavLink"]{background:transparent !important;padding:0 !important;border:none !important;box-shadow:none !important;border-radius:0 !important;white-space:nowrap !important;}
+div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap) a[data-testid="stPageLink-NavLink"] p{font-size:15px !important;font-weight:500 !important;color:#4A554F !important;white-space:nowrap !important;}
+div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap) a[data-testid="stPageLink-NavLink"]:hover p{color:#0F1B15 !important;}
+div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap) > div:nth-child(2) div[data-testid="stHorizontalBlock"]{flex-wrap:nowrap !important;justify-content:center !important;gap:34px !important;width:auto !important;}
+div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap) > div:nth-child(2) div[data-testid="stHorizontalBlock"] > div,
+div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap) > div:nth-child(2) div[data-testid="stHorizontalBlock"] > div *{flex:0 0 auto !important;width:auto !important;min-width:0 !important;}
+div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap) > div:first-child a[data-testid="stPageLink-NavLink"] p{font-family:'Space Grotesk',sans-serif !important;font-size:20px !important;font-weight:700 !important;color:#0F1B15 !important;}
+div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap) > div:first-child a[data-testid="stPageLink-NavLink"]::before{content:"k";width:34px;height:34px;border-radius:10px;background:#0F1B15;color:#C6F24E;display:grid;place-items:center;font:700 20px 'Space Grotesk',sans-serif;margin-right:10px;flex-shrink:0;}
+
+/* --- top-level rows must be full width (stops the hero shrinking) --- */
+.block-container > div[data-testid="stVerticalBlockBorderWrapper"] > div > div[data-testid="stVerticalBlock"] > div[data-testid="stHorizontalBlock"]{width:100% !important;}
+
+/* --- home: green button + "See an example" --- */
+a[data-testid="stPageLink-NavLink"][href="Check_Eligibility"]{background:#C6F24E !important;border-radius:14px !important;padding:16px 28px !important;box-shadow:0 10px 24px -12px rgba(90,120,10,.55) !important;display:inline-flex !important;width:auto !important;}
+a[data-testid="stPageLink-NavLink"][href="Check_Eligibility"] p{color:#0F1B15 !important;font-weight:700 !important;font-size:17px !important;}
+a[data-testid="stPageLink-NavLink"][href="Check_Eligibility"]:hover{background:#B8E63A !important;}
+[data-testid="stPageLink"]:has(a[href="Check_Eligibility"]){width:auto !important;}
+[data-testid="stPageLink"]:has(a[href="Sample_Cases"]){display:inline-flex !important;width:auto !important;}
+a[data-testid="stPageLink-NavLink"][href="Sample_Cases"]{background:transparent !important;padding:4px 0 !important;border-bottom:1px solid #0F1B15 !important;border-radius:0 !important;display:inline-flex !important;width:fit-content !important;}
+a[data-testid="stPageLink-NavLink"][href="Sample_Cases"] p{color:#0F1B15 !important;font-weight:600 !important;font-size:15px !important;}
+
+/* --- home: "Already have an offer?" text links --- */
+[class*="st-key-btn_tools_"] button{background:transparent !important;border:none !important;box-shadow:none !important;padding:0 !important;min-height:0 !important;}
+[class*="st-key-btn_tools_"] button p{font-size:15px !important;font-weight:600 !important;color:#0F1B15 !important;white-space:nowrap !important;}
+[class*="st-key-btn_tools_"] button:hover p{text-decoration:underline !important;}
+div[data-testid="stHorizontalBlock"]:has([class*="st-key-btn_tools_"]):not(:has(div[data-testid="stHorizontalBlock"])){flex-wrap:wrap !important;gap:6px 18px !important;align-items:center !important;}
+div[data-testid="stHorizontalBlock"]:has([class*="st-key-btn_tools_"]):not(:has(div[data-testid="stHorizontalBlock"])) > div,
+div[data-testid="stHorizontalBlock"]:has([class*="st-key-btn_tools_"]):not(:has(div[data-testid="stHorizontalBlock"])) > div *{flex:0 0 auto !important;width:auto !important;min-width:0 !important;}
+
+/* --- footer links --- */
+a[data-testid="stPageLink-NavLink"][href="Model_Insights"], a[data-testid="stPageLink-NavLink"][href="About"]{background:transparent !important;padding:0 !important;}
+a[data-testid="stPageLink-NavLink"][href="Model_Insights"] p, a[data-testid="stPageLink-NavLink"][href="About"] p{font-size:13px !important;color:#4A554F !important;text-decoration:underline !important;}
+
+/* --- no sideways scroll --- */
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"]{overflow-x:hidden !important;}
 </style>"""
 
 def page_setup():
@@ -886,6 +923,24 @@ def header(active=""):
     if "language" not in st.session_state:
         st.session_state.language = "EN"
     cur_lang = st.session_state.language
+
+    active_map = {
+        "home": "app",
+        "check": "Check_Eligibility",
+        "tools": "Tools",
+        "guide": "Guide",
+        "samples": "Sample_Cases",
+    }
+    cur_href = active_map.get(active, "")
+    if cur_href:
+        st.markdown(
+            f'<style>'
+            f'div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap) a[data-testid="stPageLink-NavLink"][href="{cur_href}"] p,'
+            f'div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap) a[data-testid="stPageLink-NavLink"][href*="{cur_href}"] p'
+            f'{{color:#0F1B15 !important;border-bottom:2px solid #0F1B15 !important;padding-bottom:3px !important;font-weight:600 !important;}}'
+            f'</style>',
+            unsafe_allow_html=True,
+        )
 
     col_logo, col_nav, col_lang = st.columns([2.2, 6.0, 1.6], vertical_alignment="center", gap="small")
 
