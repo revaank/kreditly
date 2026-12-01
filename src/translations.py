@@ -1494,3 +1494,7 @@ HI.update({"ws_brand":"तैयारी जाँच","ws_why_title":"हम �
  "footer_built_by":"INT395 सुपरवाइज्ड लर्निंग · शैक्षिक टूल, वित्तीय सलाह नहीं",
  "footer":"INT395 सुपरवाइज्ड लर्निंग · शैक्षिक टूल, वित्तीय सलाह नहीं",
  "about_who_body":"INT395 सुपरवाइज्ड लर्निंग प्रोजेक्ट के रूप में निर्मित।"})
+
+# ---- Sidebar privacy note ----
+EN.update({"ws_private":"Private: nothing you enter is saved"})
+HI.update({"ws_private":"निजी: आपकी कोई भी जानकारी सेव नहीं होती"})

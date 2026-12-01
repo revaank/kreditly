@@ -987,6 +987,16 @@ div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-s
 /* new font only inside the Check card and input boxes */
 div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) :is(p,span,div,label,li,em,b,strong,button,input,h1,h2,h3):not([data-testid="stIconMaterial"]):not([class*="material"]){font-family:'Plus Jakarta Sans','Mukta',sans-serif !important;}
 [data-testid="stNumberInputField"],[data-testid="stTextInput"] input,[data-testid="stSelectbox"] [data-baseweb="select"] div,[data-baseweb="popover"] li[role="option"]{font-family:'Plus Jakarta Sans','Mukta',sans-serif !important;}
+/* sidebar: steps + "Why we ask" follow you while scrolling, privacy note at the bottom */
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side){overflow:clip !important;}
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) > div[data-testid="stColumn"]:first-child{display:flex !important;flex-direction:column !important;overflow:clip !important;}
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) > div[data-testid="stColumn"]:first-child div[data-testid="stVerticalBlockBorderWrapper"],div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) > div[data-testid="stColumn"]:first-child div[data-testid="stVerticalBlock"],div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) > div[data-testid="stColumn"]:first-child div[data-testid="stElementContainer"],div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) > div[data-testid="stColumn"]:first-child div[data-testid="stMarkdown"],div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) > div[data-testid="stColumn"]:first-child div[data-testid="stMarkdownContainer"]{flex:1 1 auto !important;display:flex !important;flex-direction:column !important;overflow:visible !important;}
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) > div[data-testid="stColumn"]:first-child .wizard-side{flex:1 1 auto;display:flex;flex-direction:column;}
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) > div[data-testid="stColumn"]:first-child .ws-top{position:sticky;top:24px;}
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) > div[data-testid="stColumn"]:first-child .ws-why{margin-top:28px !important;font-size:13px;padding:16px;}
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) > div[data-testid="stColumn"]:first-child .ws-foot{margin-top:auto;padding-top:28px;font-size:12px;color:#7F9187;display:flex;align-items:center;gap:8px;}
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) > div[data-testid="stColumn"]:first-child .ws-foot i{width:7px;height:7px;border-radius:50%;background:#C6F24E;flex:none;}
+@media (max-width:640px){ div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) > div[data-testid="stColumn"]:first-child .ws-top{position:static;} div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) > div[data-testid="stColumn"]:first-child .ws-why{margin-top:14px !important;} div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) > div[data-testid="stColumn"]:first-child .ws-foot{display:none;} }
 .credit-sub{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;color:#0F1B15;margin:4px 0 8px;}
 .credit-help{font-size:12.5px;color:#4A554F;margin:-6px 0 14px;line-height:1.45;}
 div[data-testid="stExpander"] summary, div[data-testid="stExpander"] summary:hover, div[data-testid="stExpander"] summary:focus{color:#0F1B15 !important;}
@@ -1134,11 +1144,11 @@ def render_wizard_sidebar(current_step: int, total_steps: int = 5):
             cls, mark = "", str(idx)
         items.append(f'<li class="{cls}"><span>{mark}</span><em>{t(key)}</em></li>')
     st.markdown(
-        f'<div class="wizard-side">'
+        f'<div class="wizard-side"><div class="ws-top">'
         f'<div class="ws-brand"><span>k</span>reditly · {t("ws_brand")}</div>'
         f'<ul class="ws-steps">{"".join(items)}</ul>'
         f'<div class="ws-why"><b>{t("ws_why_title")}</b>{t(f"ws_why_{current_step}")}</div>'
-        f'</div>',
+        f'</div><div class="ws-foot"><i></i>{t("ws_private")}</div></div>',
         unsafe_allow_html=True,
     )
 
