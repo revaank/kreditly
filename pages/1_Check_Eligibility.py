@@ -325,43 +325,38 @@ if st.session_state.view_mode == "wizard":
                 st.caption(t("cibil_help"))
 
                 with st.expander(t("credit_details_expander"), expanded=False):
-                    ic1, ic2 = st.columns(2)
-                    with ic1:
-                        v["missed_emi_last_6m"] = st.number_input(
-                            t("india_missed_emi"), min_value=0, max_value=20,
-                            value=v.get("missed_emi_last_6m"), step=1,
-                            placeholder=t("not_sure"), help=t("india_missed_emi_help"),
-                            key="num_india_missed_emi",
-                        )
-                        v["new_loans_last_6m"] = st.number_input(
-                            t("india_new_loans"), min_value=0, max_value=20,
-                            value=v.get("new_loans_last_6m"), step=1,
-                            placeholder=t("not_sure"), help=t("india_new_loans_help"),
-                            key="num_india_new_loans",
-                        )
-                    with ic2:
-                        v["overdue_loans"] = st.number_input(
-                            t("india_overdue_loans"), min_value=0, max_value=20,
-                            value=v.get("overdue_loans"), step=1,
-                            placeholder=t("not_sure"), help=t("india_overdue_loans_help"),
-                            key="num_india_overdue_loans",
-                        )
-                        v["loan_enquiries"] = st.number_input(
-                            t("india_loan_enquiries"), min_value=0, max_value=20,
-                            value=v.get("loan_enquiries"), step=1,
-                            placeholder=t("not_sure"), help=t("india_loan_enquiries_help"),
-                            key="num_india_loan_enquiries",
-                        )
+                    # Part 1: recent repayment behaviour (India model) - simple tap chips
+                    st.markdown(f'<div class="credit-sub">{t("credit_recent_title")}</div>', unsafe_allow_html=True)
 
-                    st.markdown("---")
-                    st.caption(t("credit_defaults_caption"))
+                    def _count_chips(label, help_text, current, key):
+                        opts = [t("not_sure"), "0", "1", "2", "3+"]
+                        if current is None:
+                            cur = opts[0]
+                        else:
+                            cur = opts[min(int(current), 3) + 1]
+                        sel = chip_selector(label, opts, cur, key=key)
+                        st.markdown(f'<div class="credit-help">{help_text}</div>', unsafe_allow_html=True)
+                        if sel == opts[0]:
+                            return None
+                        if sel == "3+":
+                            return int(current) if current is not None and int(current) >= 3 else 3
+                        return int(sel)
+
+                    v["missed_emi_last_6m"] = _count_chips(t("india_missed_emi"), t("india_missed_emi_help"), v.get("missed_emi_last_6m"), "chip_india_missed_emi")
+                    v["overdue_loans"] = _count_chips(t("india_overdue_loans"), t("india_overdue_loans_help"), v.get("overdue_loans"), "chip_india_overdue_loans")
+                    v["new_loans_last_6m"] = _count_chips(t("india_new_loans"), t("india_new_loans_help"), v.get("new_loans_last_6m"), "chip_india_new_loans")
+                    v["loan_enquiries"] = _count_chips(t("india_loan_enquiries"), t("india_loan_enquiries_help"), v.get("loan_enquiries"), "chip_india_loan_enquiries")
+
+                    # Part 2: credit history (pre-filled, used by the second-opinion model)
+                    st.markdown(f'<div class="credit-sub" style="margin-top:22px;">{t("credit_history_title")}</div>', unsafe_allow_html=True)
+                    st.markdown(f'<div class="credit-help" style="margin-bottom:10px;">{t("credit_defaults_caption")}</div>', unsafe_allow_html=True)
                     if v["cibil_index"] != 4:
                         col1, col2 = st.columns(2)
                         with col1:
                             v["credit_year"] = st.number_input(t("credit_year"), 1980, 2026, int(v["credit_year"]), key="num_credit_year")
-                            v["credit_unknown"] = st.checkbox(t("dont_know"), value=bool(v.get("credit_unknown", False)), key="chk_credit_unknown")
                         with col2:
                             v["open_acc"] = st.number_input(t("open_accounts"), min_value=0, max_value=100, value=int(v["open_acc"]), key="num_open_acc")
+                        v["credit_unknown"] = st.checkbox(t("credit_year_unknown"), value=bool(v.get("credit_unknown", False)), key="chk_credit_unknown")
                     col3, col4 = st.columns(2)
                     with col3:
                         v["total_acc"] = st.number_input(t("total_accounts"), min_value=0, max_value=150, value=int(v["total_acc"]), key="num_total_acc")

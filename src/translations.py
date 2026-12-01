@@ -1470,3 +1470,7 @@ HI.update({
     "home_lenders_title":"15 ऋणदाताओं के नियम जाँचे गए",
     "home_lenders_updated":"आधिकारिक वेबसाइटों से · अपडेटेड {date}",
 })
+
+# ---- Credit details step: clearer sections ----
+EN.update({"credit_recent_title":"Your last 6 months","credit_history_title":"Your credit history (pre-filled)","credit_year_unknown":"I don't know when I got my first card or loan"})
+HI.update({"credit_recent_title":"पिछले 6 महीने","credit_history_title":"आपका क्रेडिट इतिहास (पहले से भरा हुआ)","credit_year_unknown":"मुझे नहीं पता कि पहला कार्ड या लोन कब लिया"})

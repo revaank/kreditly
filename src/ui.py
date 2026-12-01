@@ -889,6 +889,8 @@ a[data-testid="stPageLink-NavLink"][href="Model_Insights"] p, a[data-testid="stP
 
 /* --- no sideways scroll --- */
 .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"]{overflow-x:hidden !important;}
+.credit-sub{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;color:#0F1B15;margin:4px 0 8px;}
+.credit-help{font-size:12.5px;color:#4A554F;margin:-6px 0 14px;line-height:1.45;}
 div[data-testid="stExpander"] summary, div[data-testid="stExpander"] summary:hover, div[data-testid="stExpander"] summary:focus{color:#0F1B15 !important;}
 div[data-testid="stExpander"] summary p, div[data-testid="stExpander"] summary span{color:#0F1B15 !important;font-weight:600 !important;}
 div[data-testid="stExpander"] summary svg{color:#0F1B15 !important;fill:#0F1B15 !important;}
