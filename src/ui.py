@@ -889,6 +889,11 @@ a[data-testid="stPageLink-NavLink"][href="Model_Insights"] p, a[data-testid="stP
 
 /* --- no sideways scroll --- */
 .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"]{overflow-x:hidden !important;}
+div[data-testid="stExpander"] summary, div[data-testid="stExpander"] summary:hover, div[data-testid="stExpander"] summary:focus{color:#0F1B15 !important;}
+div[data-testid="stExpander"] summary p, div[data-testid="stExpander"] summary span{color:#0F1B15 !important;font-weight:600 !important;}
+div[data-testid="stExpander"] summary svg{color:#0F1B15 !important;fill:#0F1B15 !important;}
+div[data-testid="stExpander"] details{border:1px solid #E2E5DC !important;border-radius:14px !important;background:#FFFFFF;}
+div[data-testid="stElementContainer"]:has(> iframe[data-testid="stIFrame"][height="0"]){position:absolute !important;width:0 !important;height:0 !important;overflow:hidden !important;margin:0 !important;}
 </style>"""
 
 def page_setup():
@@ -1233,3 +1238,33 @@ def build_download_report(result: dict, summary: dict, ratio: float, bank_result
         report_lines.append(t("bank_disclaimer"))
     report_lines.append(t("report_no_personal"))
     return "\n".join(report_lines)
+
+def chip_number(label, chip_map, value, chip_key, num_key, min_value, max_value, step=1):
+    """Preset chips + 'Custom' number box kept in sync via callbacks (no crash)."""
+    rev = {int(v): k for k, v in chip_map.items()}
+    options = list(chip_map.keys()) + ["Custom"]
+    value = int(min(max(int(value), min_value), max_value))
+
+    def _on_chip():
+        lab = st.session_state.get(chip_key)
+        if lab in chip_map:
+            st.session_state[num_key] = int(chip_map[lab])
+        elif lab is None:
+            st.session_state[chip_key] = rev.get(int(st.session_state.get(num_key, value)), "Custom")
+
+    def _on_num():
+        st.session_state[chip_key] = rev.get(int(st.session_state[num_key]), "Custom")
+
+    if num_key not in st.session_state:
+        st.session_state[num_key] = value
+    if chip_key not in st.session_state:
+        st.session_state[chip_key] = rev.get(int(st.session_state[num_key]), "Custom")
+
+    is_testing = "$$STREAMLIT_INTERNAL_KEY_TESTING" in st.session_state
+    if not is_testing and hasattr(st, "pills"):
+        st.pills(label, options, key=chip_key, on_change=_on_chip)
+    else:
+        st.radio(label, options, key=chip_key, horizontal=True, on_change=_on_chip)
+    st.number_input(label, min_value=min_value, max_value=max_value, step=step,
+                    key=num_key, on_change=_on_num, label_visibility="collapsed")
+    return int(st.session_state[num_key])

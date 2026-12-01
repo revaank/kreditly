@@ -16,6 +16,7 @@ from src.readiness import safe_loan_amount, standing, standing_reasons, total_fo
 from src.translations import t
 from src.ui import (
     build_download_report,
+    chip_number,
     chip_selector,
     contribution_chart,
     footer,
@@ -45,34 +46,34 @@ for k, def_v in [
         st.session_state[k] = def_v
 
 def _scroll_top_if_changed(target: str):
-    """Scroll to top when wizard step or results section changes."""
+    """Scroll to top when wizard step or results section changes.
+    The iframe is drawn on EVERY run so later elements keep their identity
+    (expanders stay open). The browser only re-runs the script when the
+    content (target) changes."""
     prev = st.session_state.get("last_scroll_target")
     st.session_state["last_scroll_target"] = target
-    if prev is not None and prev != target:
-        components.html(
-            f"""<!-- {target} -->
+    script = "" if prev is None else """
             <script>
-            (function() {{
-                function doScroll() {{
-                    try {{
+            (function() {
+                function doScroll() {
+                    try {
                         window.parent.scrollTo(0, 0);
                         var doc = window.parent.document;
                         doc.documentElement.scrollTop = 0;
                         doc.body.scrollTop = 0;
                         var selectors = ['section.stMain', 'section.main', '[data-testid="stMain"]', '[data-testid="stAppViewContainer"]'];
-                        selectors.forEach(function(sel) {{
+                        selectors.forEach(function(sel) {
                             var el = doc.querySelector(sel);
                             if (el) el.scrollTo(0, 0);
-                        }});
-                    }} catch (e) {{}}
-                }}
+                        });
+                    } catch (e) {}
+                }
                 doScroll();
                 requestAnimationFrame(doScroll);
                 setTimeout(doScroll, 80);
-            }})();
-            </script>""",
-            height=0,
-        )
+            })();
+            </script>"""
+    components.html(f"<!-- {target} -->{script}", height=0)
 
 def india_profile(values: dict) -> dict:
     """Map Kreditly form values to the src.india_model.assess() profile dict."""
@@ -203,7 +204,6 @@ if st.session_state.view_mode == "wizard":
                 st.markdown(f'<div class="wizard-card-hint">{t("why_loan")}</div>', unsafe_allow_html=True)
 
                 # Amount chips + custom input
-                amount_chips = ["₹1,00,000", "₹2,00,000", "₹3,00,000", "₹5,00,000", "₹10,00,000", "Custom"]
                 chip_map = {
                     "₹1,00,000": 100000,
                     "₹2,00,000": 200000,
@@ -211,25 +211,7 @@ if st.session_state.view_mode == "wizard":
                     "₹5,00,000": 500000,
                     "₹10,00,000": 1000000,
                 }
-                rev_chip_map = {v_val: k for k, v_val in chip_map.items()}
-                cur_amt_chip = rev_chip_map.get(int(v["loan_amount"]), "Custom")
-                selected_chip = chip_selector(t("loan_amount"), amount_chips, cur_amt_chip, key="chip_loan_amt")
-
-                if selected_chip in chip_map:
-                    v["loan_amount"] = chip_map[selected_chip]
-
-                num_loan = st.number_input(
-                    t("loan_amount"),
-                    min_value=10000,
-                    max_value=5000000,
-                    value=int(v["loan_amount"]),
-                    step=25000,
-                    key="num_loan_amt",
-                    label_visibility="collapsed",
-                )
-                if num_loan != v["loan_amount"]:
-                    v["loan_amount"] = num_loan
-                    st.session_state["chip_loan_amt"] = rev_chip_map.get(num_loan, "Custom")
+                v["loan_amount"] = chip_number(t("loan_amount"), chip_map, v["loan_amount"], "chip_loan_amt", "num_loan_amt", 10000, 5000000, 25000)
 
                 # Repayment period chips
                 tenure_chips = ["12 months (1 yr)", "24 months (2 yrs)", "36 months (3 yrs)", "48 months (4 yrs)", "60 months (5 yrs)"]
@@ -246,8 +228,8 @@ if st.session_state.view_mode == "wizard":
                 selected_p = st.selectbox(t("purpose"), purposes, index=p_idx, key="select_purpose")
                 v["purpose"] = purpose_codes[purposes.index(selected_p)]
 
-                with st.expander(f"+ {t('rate')}", expanded=False):
-                    v["rate"] = st.number_input(t("rate"), min_value=1.0, max_value=40.0, step=0.5, value=float(v["rate"]), key="num_rate")
+                with st.expander(t("rate"), expanded=False):
+                    v["rate"] = st.number_input(t("rate"), min_value=1.0, max_value=40.0, step=0.5, value=float(v["rate"]), key="num_rate", label_visibility="collapsed")
 
                 render_running_emi(v["loan_amount"], v["rate"], v["tenure_months"])
 
@@ -263,26 +245,8 @@ if st.session_state.view_mode == "wizard":
                 st.markdown(f'<div class="wizard-card-title">{t("q_income")}</div>', unsafe_allow_html=True)
                 st.markdown(f'<div class="wizard-card-hint">{t("why_income")}</div>', unsafe_allow_html=True)
 
-                salary_chips = ["₹25,000", "₹50,000", "₹65,000", "₹75,000", "₹1,00,000", "Custom"]
                 salary_map = {"₹25,000": 25000, "₹50,000": 50000, "₹65,000": 65000, "₹75,000": 75000, "₹1,00,000": 100000}
-                rev_salary_map = {v_val: k for k, v_val in salary_map.items()}
-                cur_sal_chip = rev_salary_map.get(int(v["monthly_income"]), "Custom")
-                selected_sal_chip = chip_selector(t("monthly_salary"), salary_chips, cur_sal_chip, key="chip_salary")
-                if selected_sal_chip in salary_map:
-                    v["monthly_income"] = salary_map[selected_sal_chip]
-
-                num_sal = st.number_input(
-                    t("monthly_salary"),
-                    min_value=5000,
-                    max_value=2000000,
-                    value=int(v["monthly_income"]),
-                    step=5000,
-                    key="num_salary",
-                    label_visibility="collapsed",
-                )
-                if num_sal != v["monthly_income"]:
-                    v["monthly_income"] = num_sal
-                    st.session_state["chip_salary"] = rev_salary_map.get(num_sal, "Custom")
+                v["monthly_income"] = chip_number(t("monthly_salary"), salary_map, v["monthly_income"], "chip_salary", "num_salary", 5000, 2000000, 5000)
                 v["annual_income"] = int(round(v["monthly_income"] * 12))
                 st.caption(f"Yearly income equivalent: {format_inr(v['annual_income'])}")
 
@@ -321,26 +285,8 @@ if st.session_state.view_mode == "wizard":
                 st.markdown(f'<div class="wizard-card-hint">{t("why_emis")}</div>', unsafe_allow_html=True)
 
                 # Existing EMIs
-                emi_chips = ["₹0", "₹2,000", "₹5,000", "₹10,000", "₹20,000", "Custom"]
                 emi_map = {"₹0": 0, "₹2,000": 2000, "₹5,000": 5000, "₹10,000": 10000, "₹20,000": 20000}
-                rev_emi_map = {v_val: k for k, v_val in emi_map.items()}
-                cur_emi_chip = rev_emi_map.get(int(v["existing_emi"]), "Custom")
-                selected_emi_chip = chip_selector(t("existing_emi"), emi_chips, cur_emi_chip, key="chip_existing_emi")
-                if selected_emi_chip in emi_map:
-                    v["existing_emi"] = emi_map[selected_emi_chip]
-
-                num_emi = st.number_input(
-                    t("existing_emi"),
-                    min_value=0,
-                    max_value=500000,
-                    value=int(v["existing_emi"]),
-                    step=1000,
-                    key="num_existing_emi",
-                    label_visibility="collapsed",
-                )
-                if num_emi != v["existing_emi"]:
-                    v["existing_emi"] = num_emi
-                    st.session_state["chip_existing_emi"] = rev_emi_map.get(num_emi, "Custom")
+                v["existing_emi"] = chip_number(t("existing_emi"), emi_map, v["existing_emi"], "chip_existing_emi", "num_existing_emi", 0, 500000, 1000)
 
                 # Card usage
                 card_chips = [t("no_card"), t("very_little"), t("third"), t("half"), t("almost_all")]
@@ -350,26 +296,8 @@ if st.session_state.view_mode == "wizard":
                 v["revol_util"] = card_vals[card_chips.index(selected_card_chip)]
 
                 # Card bill
-                bill_chips = ["₹0", "₹5,000", "₹12,000", "₹25,000", "₹50,000+", "Custom"]
                 bill_map = {"₹0": 0, "₹5,000": 5000, "₹12,000": 12000, "₹25,000": 25000, "₹50,000+": 50000}
-                rev_bill_map = {v_val: k for k, v_val in bill_map.items()}
-                cur_bill_chip = rev_bill_map.get(int(v["card_bill"]), "Custom")
-                selected_bill_chip = chip_selector(t("card_bill"), bill_chips, cur_bill_chip, key="chip_card_bill")
-                if selected_bill_chip in bill_map:
-                    v["card_bill"] = bill_map[selected_bill_chip]
-
-                num_bill = st.number_input(
-                    t("card_bill"),
-                    min_value=0,
-                    max_value=1000000,
-                    value=int(v["card_bill"]),
-                    step=2000,
-                    key="num_card_bill",
-                    label_visibility="collapsed",
-                )
-                if num_bill != v["card_bill"]:
-                    v["card_bill"] = num_bill
-                    st.session_state["chip_card_bill"] = rev_bill_map.get(num_bill, "Custom")
+                v["card_bill"] = chip_number(t("card_bill"), bill_map, v["card_bill"], "chip_card_bill", "num_card_bill", 0, 1000000, 2000)
 
                 render_running_emi(v["loan_amount"], v["rate"], v["tenure_months"])
 
@@ -396,7 +324,7 @@ if st.session_state.view_mode == "wizard":
                 v["cibil_unknown"] = v["cibil_index"] in (4, 5)
                 st.caption(t("cibil_help"))
 
-                with st.expander(f"+ {t('credit_details_expander')}", expanded=False):
+                with st.expander(t("credit_details_expander"), expanded=False):
                     ic1, ic2 = st.columns(2)
                     with ic1:
                         v["missed_emi_last_6m"] = st.number_input(
@@ -465,17 +393,8 @@ if st.session_state.view_mode == "wizard":
                 st.markdown(f'<div class="wizard-card-title">{t("q_about")}</div>', unsafe_allow_html=True)
                 st.markdown(f'<div class="wizard-card-hint">{t("why_about")}</div>', unsafe_allow_html=True)
 
-                age_chips = ["22", "26", "30", "35", "42", "50", "Custom"]
-                cur_age_str = str(int(v["age"]))
-                def_age_chip = cur_age_str if cur_age_str in age_chips else "Custom"
-                selected_age_chip = chip_selector(t("age"), age_chips, def_age_chip, key="chip_age")
-                if selected_age_chip != "Custom" and selected_age_chip.isdigit():
-                    v["age"] = int(selected_age_chip)
-
-                num_age = st.number_input(t("age"), min_value=18, max_value=100, value=int(v["age"]), key="num_age", label_visibility="collapsed")
-                if num_age != v["age"]:
-                    v["age"] = num_age
-                    st.session_state["chip_age"] = str(int(num_age)) if str(int(num_age)) in age_chips else "Custom"
+                age_map = {"22": 22, "26": 26, "30": 30, "35": 35, "42": 42, "50": 50}
+                v["age"] = chip_number(t("age"), age_map, v["age"], "chip_age", "num_age", 18, 100, 1)
 
                 home_chips = [t("rented"), t("own"), t("own_loan")]
                 home_key_map = {t("rented"): "rented", t("own"): "own", t("own_loan"): "own_loan"}
