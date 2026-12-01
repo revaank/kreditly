@@ -1474,3 +1474,23 @@ HI.update({
 # ---- Credit details step: clearer sections ----
 EN.update({"credit_recent_title":"Your last 6 months","credit_history_title":"Your credit history (pre-filled)","credit_year_unknown":"I don't know when I got my first card or loan"})
 HI.update({"credit_recent_title":"पिछले 6 महीने","credit_history_title":"आपका क्रेडिट इतिहास (पहले से भरा हुआ)","credit_year_unknown":"मुझे नहीं पता कि पहला कार्ड या लोन कब लिया"})
+
+# ---- New look: step sidebar, header button, footer ----
+EN.update({"ws_brand":"readiness check","ws_why_title":"Why we ask","ws_step_pill":"Step {n} of {total}","hdr_cta":"Check my loan →",
+ "ws_why_1":"Your loan amount and repayment period decide your monthly EMI, the first thing a lender looks at.",
+ "ws_why_2":"Banks compare your EMIs with your take-home pay. Most keep total EMIs under about half your salary.",
+ "ws_why_3":"Existing EMIs and card bills reduce how much more you can comfortably borrow each month.",
+ "ws_why_4":"Lenders check your CIBIL score first. A range is enough, you don't need the exact number.",
+ "ws_why_5":"Age and where you live help lenders judge stability. Nothing you enter is stored.",
+ "footer_built_by":"INT395 Supervised Learning · Educational tool, not financial advice",
+ "footer":"INT395 Supervised Learning · Educational tool, not financial advice",
+ "about_who_body":"Built as a project for INT395 Supervised Learning."})
+HI.update({"ws_brand":"तैयारी जाँच","ws_why_title":"हम क्यों पूछते हैं","ws_step_pill":"चरण {n} / {total}","hdr_cta":"मेरा लोन जाँचें →",
+ "ws_why_1":"आपकी लोन राशि और भुगतान अवधि से मासिक EMI तय होती है, जिसे ऋणदाता सबसे पहले देखते हैं।",
+ "ws_why_2":"बैंक आपकी EMI की तुलना आपकी हाथ में आने वाली सैलरी से करते हैं। ज़्यादातर कुल EMI को सैलरी के लगभग आधे से कम रखते हैं।",
+ "ws_why_3":"मौजूदा EMI और कार्ड बिल से यह घटता है कि आप हर महीने आराम से कितना और उधार ले सकते हैं।",
+ "ws_why_4":"ऋणदाता सबसे पहले आपका CIBIL स्कोर देखते हैं। एक रेंज काफ़ी है, सटीक संख्या ज़रूरी नहीं।",
+ "ws_why_5":"उम्र और आप कहाँ रहते हैं, इससे ऋणदाता स्थिरता का अंदाज़ा लगाते हैं। आपकी जानकारी सेव नहीं होती।",
+ "footer_built_by":"INT395 सुपरवाइज्ड लर्निंग · शैक्षिक टूल, वित्तीय सलाह नहीं",
+ "footer":"INT395 सुपरवाइज्ड लर्निंग · शैक्षिक टूल, वित्तीय सलाह नहीं",
+ "about_who_body":"INT395 सुपरवाइज्ड लर्निंग प्रोजेक्ट के रूप में निर्मित।"})

@@ -192,11 +192,13 @@ if st.session_state.view_mode == "wizard":
     step = int(st.session_state.wizard_step)
     _scroll_top_if_changed(f"wizard_{step}")
 
-    col_pad_l, col_main_w, col_pad_r = st.columns([1, 4.6, 1])
+    from src.ui import render_wizard_sidebar, render_step_pill
+    col_side, col_main_w = st.columns([1, 2.75], gap="small")
+    with col_side:
+        render_wizard_sidebar(step, 5)
     with col_main_w:
-        with st.container(border=True):
-            from src.ui import render_wizard_step_bar
-            render_wizard_step_bar(step, 5)
+        with st.container():
+            render_step_pill(step, 5)
 
             # ---------------- Screen 1: The Loan ----------------
             if step == 1:

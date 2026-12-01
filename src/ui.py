@@ -8,7 +8,7 @@ from .finance import format_inr, loan_summary
 
 CSS="""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Mukta:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Mukta:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 :root {
   --bg: #F5F6F1;
@@ -889,6 +889,104 @@ a[data-testid="stPageLink-NavLink"][href="Model_Insights"] p, a[data-testid="stP
 
 /* --- no sideways scroll --- */
 .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"]{overflow-x:hidden !important;}
+/* ---------- Polished input boxes & dropdowns ---------- */
+[data-testid="stWidgetLabel"] p{font-size:13.5px !important;font-weight:600 !important;color:#26332C !important;}
+[data-testid="stNumberInputContainer"],
+[data-testid="stSelectbox"] [data-baseweb="select"] > div,
+[data-testid="stTextInput"] [data-baseweb="input"]{
+  background:#FFFFFF !important;border:1.5px solid #DCE0D6 !important;border-radius:12px !important;
+  min-height:48px !important;box-shadow:0 1px 2px rgba(15,27,21,.05) !important;
+  transition:border-color .15s ease, box-shadow .15s ease !important;}
+[data-testid="stNumberInputContainer"]:hover,
+[data-testid="stSelectbox"] [data-baseweb="select"] > div:hover,
+[data-testid="stTextInput"] [data-baseweb="input"]:hover{border-color:#AEB6A8 !important;}
+[data-testid="stNumberInputContainer"]:focus-within,
+[data-testid="stSelectbox"] [data-baseweb="select"] > div:focus-within,
+[data-testid="stTextInput"] [data-baseweb="input"]:focus-within{
+  border-color:#0F1B15 !important;box-shadow:0 0 0 3px rgba(198,242,78,.55) !important;}
+[data-testid="stNumberInputContainer"] [data-baseweb="input"],
+[data-testid="stNumberInputContainer"] [data-baseweb="base-input"],
+[data-testid="stTextInput"] [data-baseweb="base-input"]{background:transparent !important;border:none !important;box-shadow:none !important;}
+[data-testid="stNumberInputField"], [data-testid="stTextInput"] input{
+  font-size:15px !important;font-weight:600 !important;color:#0F1B15 !important;padding-left:14px !important;}
+[data-testid="stNumberInputField"]::placeholder{color:#8A938C !important;font-weight:500 !important;}
+[data-testid="stSelectbox"] [data-baseweb="select"] > div > div:first-child{font-size:15px !important;font-weight:600 !important;color:#0F1B15 !important;padding-left:6px;}
+[data-testid="stSelectbox"] [data-baseweb="select"] > div{align-items:center !important;}
+[data-testid="stSelectbox"] svg{color:#4A554F !important;}
+/* + / - buttons */
+[data-testid="stNumberInputStepDown"],[data-testid="stNumberInputStepUp"]{
+  width:32px !important;height:32px !important;margin:0 3px !important;border-radius:9px !important;
+  background:#F2F4EE !important;border:none !important;color:#0F1B15 !important;align-self:center !important;}
+[data-testid="stNumberInputStepUp"]{margin-right:7px !important;}
+[data-testid="stNumberInputStepDown"]:hover:not(:disabled),[data-testid="stNumberInputStepUp"]:hover:not(:disabled){background:#C6F24E !important;}
+[data-testid="stNumberInputStepDown"]:disabled,[data-testid="stNumberInputStepUp"]:disabled{opacity:.35 !important;}
+/* dropdown list */
+[data-baseweb="popover"] > div,[data-baseweb="popover"] [data-baseweb="menu"],[data-baseweb="popover"] ul{border-radius:12px !important;background:#FFFFFF !important;}
+[data-baseweb="popover"] > div{border:1px solid #E2E5DC !important;box-shadow:0 12px 32px rgba(15,27,21,.12) !important;overflow:hidden !important;margin-top:4px !important;}
+[data-baseweb="popover"] ul{padding:6px !important;}
+[data-baseweb="popover"] li[role="option"]{background:#FFFFFF !important;border-radius:8px !important;font-size:14.5px !important;color:#0F1B15 !important;}
+[data-baseweb="popover"] li[role="option"]:hover,[data-baseweb="popover"] li[aria-selected="true"]{background:#F1F9DF !important;}
+/* ---------- New look: header ---------- */
+div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap) > div:nth-child(2) div[data-testid="stHorizontalBlock"]{gap:6px !important;}
+div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap) > div:nth-child(2) a[data-testid="stPageLink-NavLink"]{padding:8px 14px !important;border-radius:10px !important;}
+div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap) > div:nth-child(2) a[data-testid="stPageLink-NavLink"]:hover{background:rgba(15,27,21,.04) !important;}
+div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap) > div:nth-child(2) a[data-testid="stPageLink-NavLink"] p{font-size:14.5px !important;font-weight:600 !important;}
+div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap) > div:first-child a[data-testid="stPageLink-NavLink"] p{font-weight:800 !important;letter-spacing:-.5px !important;}
+div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap) > div:last-child div[data-testid="stHorizontalBlock"]{justify-content:flex-end !important;flex-wrap:nowrap !important;gap:10px !important;}
+div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap) > div:last-child div[data-testid="stHorizontalBlock"] > div{flex:0 0 auto !important;width:auto !important;min-width:0 !important;}
+div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap) div[data-testid="stColumn"]:has(.hdr-cta-marker) a[data-testid="stPageLink-NavLink"]{background:#0F1B15 !important;border-radius:12px !important;padding:10px 18px !important;box-shadow:none !important;}
+div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap) div[data-testid="stColumn"]:has(.hdr-cta-marker) a[data-testid="stPageLink-NavLink"] p{color:#FFFFFF !important;font-weight:700 !important;font-size:14px !important;}
+div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap) div[data-testid="stColumn"]:has(.hdr-cta-marker) a[data-testid="stPageLink-NavLink"]:hover{background:#1D3326 !important;}
+.hdr-cta-marker{display:none}
+@media (max-width:640px){
+ div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap){flex-wrap:wrap !important;row-gap:6px !important;}
+ div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap) > div:first-child{flex:1 1 auto !important;width:auto !important;min-width:0 !important;order:1;}
+ div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap) > div:last-child{flex:0 0 auto !important;width:auto !important;min-width:0 !important;order:2;}
+ div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap) > div:nth-child(2){flex:1 1 100% !important;width:100% !important;order:3;overflow-x:auto;scrollbar-width:none;}
+ div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap) > div:nth-child(2) div[data-testid="stHorizontalBlock"]{justify-content:flex-start !important;flex-wrap:nowrap !important;}
+ div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap) > div:last-child div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:has(.hdr-cta-marker){display:none !important;}
+}
+div[data-testid="stColumn"]:has(> div a[href="Model_Insights"]),div[data-testid="stColumn"]:has(> div a[href="About"]){width:max-content !important;min-width:max-content !important;flex:0 0 auto !important;}
+div[data-testid="stColumn"]:has(> div a[href="Model_Insights"]) *,div[data-testid="stColumn"]:has(> div a[href="About"]) *{width:max-content !important;max-width:none !important;}
+/* ---------- New look: Check card with dark step sidebar ---------- */
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side){gap:0 !important;background:#FFFFFF;border-radius:24px;overflow:hidden;box-shadow:0 1px 2px rgba(15,27,21,.06),0 16px 48px rgba(15,27,21,.10);align-items:stretch !important;}
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) > div[data-testid="stColumn"]:first-child{background:#0F1B15;padding:34px 30px !important;position:relative;overflow:hidden;}
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) > div[data-testid="stColumn"]:first-child::after{content:"";position:absolute;left:-60px;bottom:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(198,242,78,.28),transparent 65%);pointer-events:none;}
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) > div[data-testid="stColumn"]:last-child{padding:38px 48px 36px !important;}
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) > div[data-testid="stColumn"]:last-child div[data-testid="stVerticalBlockBorderWrapper"]{background:transparent !important;border:none !important;padding:0 !important;box-shadow:none !important;}
+.wizard-side{position:relative;z-index:1;color:#FFFFFF;}
+.ws-brand{font-weight:800;font-size:16px;letter-spacing:-.3px;color:#FFFFFF;}
+.ws-brand span{color:#C6F24E;}
+.ws-steps{list-style:none;margin:26px 0 0 !important;padding:0 !important;}
+.ws-steps li{display:flex;align-items:center;gap:12px;padding:10px 0;margin:0 !important;font-size:14px;font-weight:600;color:#9FB0A6;}
+.ws-steps li em{font-style:normal;}
+.ws-steps li span{width:26px;height:26px;border-radius:50%;border:1.5px solid #3A4D42;display:grid;place-items:center;font-size:12px;flex:none;}
+.ws-steps li.d{color:#DDE5DF;}
+.ws-steps li.d span{background:#1F7A4D;border-color:#1F7A4D;color:#FFFFFF;}
+.ws-steps li.c{color:#FFFFFF;font-weight:700;}
+.ws-steps li.c span{background:#C6F24E;border-color:#C6F24E;color:#0F1B15;}
+.ws-why{margin-top:30px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:14px;font-size:12.5px;line-height:1.5;color:#C9D3CC;}
+.ws-why b{display:block;color:#C6F24E;margin-bottom:6px;font-weight:800;letter-spacing:.2px;}
+.ws-pill{display:inline-block;background:#F1F9DF;color:#0F1B15;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;margin-bottom:6px;}
+.wizard-card-title{font-weight:800 !important;letter-spacing:-1.1px !important;line-height:1.08 !important;}
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) button[data-testid="stBaseButton-primary"]{background:#0F1B15 !important;border-color:#0F1B15 !important;border-radius:999px !important;box-shadow:none !important;}
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) button[data-testid="stBaseButton-primary"] p{color:#FFFFFF !important;font-weight:700 !important;}
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) button[data-testid="stBaseButton-primary"]:hover{background:#1D3326 !important;}
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) button[data-testid="stBaseButton-secondary"]{border-radius:999px !important;}
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) button[data-testid="stBaseButton-pills"]{box-shadow:0 1px 2px rgba(15,27,21,.05) !important;}
+@media (max-width:640px){
+ div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) > div[data-testid="stColumn"]:first-child{padding:18px 20px !important;}
+ div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) > div[data-testid="stColumn"]:first-child::after{display:none;}
+ .ws-steps{display:flex;gap:6px;margin-top:12px !important;}
+ .ws-steps li{padding:0;gap:0;}
+ .ws-steps li em{display:none;}
+ .ws-steps li.c{gap:8px;}.ws-steps li.c em{display:inline;font-size:13px;}
+ .ws-why{margin-top:14px;}
+ div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) > div[data-testid="stColumn"]:last-child{padding:24px 20px !important;}
+}
+/* new font only inside the Check card and input boxes */
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) :is(p,span,div,label,li,em,b,strong,button,input,h1,h2,h3):not([data-testid="stIconMaterial"]):not([class*="material"]){font-family:'Plus Jakarta Sans','Mukta',sans-serif !important;}
+[data-testid="stNumberInputField"],[data-testid="stTextInput"] input,[data-testid="stSelectbox"] [data-baseweb="select"] div,[data-baseweb="popover"] li[role="option"]{font-family:'Plus Jakarta Sans','Mukta',sans-serif !important;}
 .credit-sub{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;color:#0F1B15;margin:4px 0 8px;}
 .credit-help{font-size:12.5px;color:#4A554F;margin:-6px 0 14px;line-height:1.45;}
 div[data-testid="stExpander"] summary, div[data-testid="stExpander"] summary:hover, div[data-testid="stExpander"] summary:focus{color:#0F1B15 !important;}
@@ -944,12 +1042,14 @@ def header(active=""):
             f'<style>'
             f'div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap) a[data-testid="stPageLink-NavLink"][href="{cur_href}"] p,'
             f'div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap) a[data-testid="stPageLink-NavLink"][href*="{cur_href}"] p'
-            f'{{color:#0F1B15 !important;border-bottom:2px solid #0F1B15 !important;padding-bottom:3px !important;font-weight:600 !important;}}'
+            f'{{color:#0F1B15 !important;font-weight:700 !important;}}'
+            f'div[data-testid="stHorizontalBlock"]:has(.hdr-lang-wrap) > div:nth-child(2) a[data-testid="stPageLink-NavLink"][href="{cur_href}"]'
+            f'{{background:#E9ECE3 !important;}}'
             f'</style>',
             unsafe_allow_html=True,
         )
 
-    col_logo, col_nav, col_lang = st.columns([2.2, 6.0, 1.6], vertical_alignment="center", gap="small")
+    col_logo, col_nav, col_lang = st.columns([2.2, 5.4, 2.4], vertical_alignment="center", gap="small")
 
     with col_logo:
         st.markdown('<div class="hdr-logo-wrap">', unsafe_allow_html=True)
@@ -977,9 +1077,15 @@ def header(active=""):
     with col_lang:
         cls_lang = "lang-en" if cur_lang == "EN" else "lang-hi"
         st.markdown(f'<div class="hdr-lang-wrap {cls_lang}">', unsafe_allow_html=True)
-        btn_label = "**EN** · हिं" if cur_lang == "EN" else "EN · **हिं**"
-        if st.button(btn_label, key="toggle_language", on_click=_toggle_language):
-            st.rerun()
+        lang_col, cta_col = st.columns([1, 1.7], vertical_alignment="center", gap="small")
+        with lang_col:
+            btn_label = "**EN** · हिं" if cur_lang == "EN" else "EN · **हिं**"
+            if st.button(btn_label, key="toggle_language", on_click=_toggle_language):
+                st.rerun()
+        with cta_col:
+            if active != "check":
+                st.markdown('<div class="hdr-cta-marker"></div>', unsafe_allow_html=True)
+                safe_page_link("pages/1_Check_Eligibility.py", label=t("hdr_cta"))
         st.markdown('</div>', unsafe_allow_html=True)
 
 def render_wizard_step_bar(current_step: int, total_steps: int = 5):
@@ -1014,6 +1120,32 @@ def render_wizard_step_bar(current_step: int, total_steps: int = 5):
         f'</div>',
         unsafe_allow_html=True,
     )
+
+def render_wizard_sidebar(current_step: int, total_steps: int = 5):
+    """Dark left panel of the Check card: brand, the 5 steps, and a 'Why we ask' note."""
+    step_keys = ["step_loan", "step_income", "step_emis", "step_credit", "step_about"]
+    items = []
+    for idx, key in enumerate(step_keys, start=1):
+        if idx < current_step:
+            cls, mark = "d", "✓"
+        elif idx == current_step:
+            cls, mark = "c", str(idx)
+        else:
+            cls, mark = "", str(idx)
+        items.append(f'<li class="{cls}"><span>{mark}</span><em>{t(key)}</em></li>')
+    st.markdown(
+        f'<div class="wizard-side">'
+        f'<div class="ws-brand"><span>k</span>reditly · {t("ws_brand")}</div>'
+        f'<ul class="ws-steps">{"".join(items)}</ul>'
+        f'<div class="ws-why"><b>{t("ws_why_title")}</b>{t(f"ws_why_{current_step}")}</div>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
+
+
+def render_step_pill(current_step: int, total_steps: int = 5):
+    st.markdown(f'<span class="ws-pill">{t("ws_step_pill", n=current_step, total=total_steps)}</span>', unsafe_allow_html=True)
+
 
 def card(key: str | None = None):
     """Return a styled white container matching the design tokens."""
