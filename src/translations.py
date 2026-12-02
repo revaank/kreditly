@@ -1602,3 +1602,7 @@ HI.update({"res_back":"← मेरे परिणाम पर वापस",
 # ---- Lender list group labels ----
 EN.update({"res_grp_meets":"Fit you","res_grp_close":"Close · one rule to check","res_grp_not_yet":"Not yet","res_grp_limited":"Few rules published"})
 HI.update({"res_grp_meets":"उपयुक्त","res_grp_close":"करीब · एक नियम जाँचें","res_grp_not_yet":"अभी नहीं","res_grp_limited":"कम नियम प्रकाशित"})
+
+# ---- Lender filter strip ----
+EN.update({"res_f_all_lenders":"All lenders","res_limited_short":"Few rules"})
+HI.update({"res_f_all_lenders":"सभी ऋणदाता","res_limited_short":"कम नियम"})

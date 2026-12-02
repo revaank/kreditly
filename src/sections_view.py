@@ -62,20 +62,14 @@ def render_banks_section(bank_results: list[dict]):
     meta = load_bank_rules()
     last_checked = meta.get("last_checked", "")
     counts = {s: sum(1 for x in bank_results if x.get("status") == s) for s in STATUS_ORDER}
-    st.markdown(
-        f'<div class="sv-counts">'
-        f'<span><i class="g"></i><b>{counts["meets"]}</b> {t("res_fit")}</span>'
-        f'<span><i class="a"></i><b>{counts["close"]}</b> {t("res_close_l")}</span>'
-        f'<span><i class="r"></i><b>{counts["not_yet"]}</b> {t("res_notyet_l")}</span>'
-        f'<span><i class="n"></i><b>{counts["limited"]}</b> {t("res_limited_l")}</span>'
-        f'</div>',
-        unsafe_allow_html=True,
-    )
-    options = ["all", "meets", "close", "not_yet"]
-    labels = {"all": t("res_f_all"), "meets": t("res_fit"), "close": t("res_close_l"), "not_yet": t("res_notyet_l")}
+    options = ["all", "meets", "close", "not_yet", "limited"]
+    names = {"all": t("res_f_all_lenders"), "meets": t("res_fit"), "close": t("res_close_l"),
+             "not_yet": t("res_notyet_l"), "limited": t("res_limited_short")}
+    nums = {"all": len(bank_results), **counts}
+    # The count strip IS the filter: tap a number to show only those lenders.
     with st.container(key="sv_filter"):
         choice = st.segmented_control(
-            t("res_filter"), options, format_func=lambda o: labels[o], key="bank_filter",
+            t("res_filter"), options, format_func=lambda o: f"**{nums[o]}**  {names[o]}", key="bank_filter",
             default="all", label_visibility="collapsed",
         ) or "all"
     shown = [x for x in bank_results if choice == "all" or x.get("status") == choice]
