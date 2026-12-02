@@ -954,6 +954,17 @@ div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-s
 div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) > div[data-testid="stColumn"]:first-child::after{content:"";position:absolute;left:-60px;bottom:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(198,242,78,.28),transparent 65%);pointer-events:none;}
 div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) > div[data-testid="stColumn"]:last-child{padding:38px 48px 36px !important;}
 div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) > div[data-testid="stColumn"]:last-child div[data-testid="stVerticalBlockBorderWrapper"]{background:transparent !important;border:none !important;padding:0 !important;box-shadow:none !important;}
+/* ---------- Compact Check page: menu + whole card fit on one laptop screen ---------- */
+.stMain:has(.wizard-side) div[data-testid="stHorizontalBlock"]:has(.hdr-nav){padding-top:0 !important;padding-bottom:4px !important;}
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) > div[data-testid="stColumn"]:first-child{padding:28px 28px !important;}
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) > div[data-testid="stColumn"]:last-child{padding:24px 44px 22px !important;}
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) > div[data-testid="stColumn"]:last-child div[data-testid="stVerticalBlock"]{gap:10px !important;}
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) .wizard-card-title{font-size:26px !important;margin:6px 0 8px !important;}
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) .wizard-card-hint{font-size:14px !important;margin:0 0 12px !important;}
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-side) .ws-pill{margin-bottom:2px;}
+.ws-steps{margin-top:20px !important;}
+.ws-steps li{padding:8px 0;}
+.ws-why{margin-top:22px;}
 .wizard-side{position:relative;z-index:1;color:#FFFFFF;}
 .ws-brand{font-weight:800;font-size:16px;letter-spacing:-.3px;color:#FFFFFF;}
 .ws-brand span{color:#C6F24E;}
