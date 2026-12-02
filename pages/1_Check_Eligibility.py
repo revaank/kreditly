@@ -479,235 +479,150 @@ else:
 
     # ==================== Section 1: Your Result ====================
     if cur_sec == "result":
+        from src.result_view import (
+            render_answer_card, render_banks_card, render_improve_and_next, render_numbers_card,
+        )
         monthly_inc = float(values.get("annual_income", 0)) / 12.0
         exist_emi = float(values.get("existing_emi", 0))
         new_loan_emi = summary["emi"]
         cur_foir_pct = total_foir(monthly_inc, exist_emi, new_loan_emi)
         lenders_met = count_meets(bank_results)
         lenders_total = len(bank_results)
+        close_count = sum(1 for x in bank_results if x.get("status") == "close")
         cibil_val = values.get("cibil_index") if values.get("cibil_index") is not None else values.get("cibil")
-
-        # 1. "Where you stand" hero card: 6px left border in standing colour
         st_status = standing(cur_foir_pct, cibil_val, lenders_met, lenders_total)
-        st_title = t(f"standing_{st_status}_title")
-        st_reasons = standing_reasons(cur_foir_pct, cibil_val, lenders_met, lenders_total)
-
-        reasons_html = "".join([f'<div style="font-size:14px;color:#35443A;line-height:1.6;margin:4px 0;">• {r}</div>' for r in st_reasons])
-
-        # Monthly income breakdown: old EMIs, new EMI, left over
-        left_over = max(0.0, monthly_inc - exist_emi - new_loan_emi)
-        old_pct = min(100.0, (exist_emi / monthly_inc * 100.0)) if monthly_inc > 0 else 0.0
-        new_pct = min(100.0 - old_pct, (new_loan_emi / monthly_inc * 100.0)) if monthly_inc > 0 else 0.0
-        left_pct = max(0.0, 100.0 - old_pct - new_pct)
-
-        st.markdown(
-            f'<div class="where-you-stand-card {st_status}">'
-            f'<div style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:32px;align-items:center;">'
-            f'<div>'
-            f'<div class="eyebrow-label">{t("where_you_stand")}</div>'
-            f'<div class="where-you-stand-title">{st_title}</div>'
-            f'{reasons_html}'
-            f'</div>'
-            f'<div style="background:#F5F6F1;border:1px solid #E2E5DC;border-radius:16px;padding:20px;">'
-            f'<div style="font-size:13px;font-weight:700;color:#0F1B15;margin-bottom:12px;">{t("where_income_goes", amount=format_inr(monthly_inc))}</div>'
-            f'<div style="height:10px;background:#E9ECE4;border-radius:999px;overflow:hidden;display:flex;margin-bottom:12px;">'
-            f'<div style="width:{old_pct:.1f}%;background:#8A5A00;"></div>'
-            f'<div style="width:{new_pct:.1f}%;background:#E0A33E;"></div>'
-            f'<div style="width:{left_pct:.1f}%;background:#D6EBC6;"></div>'
-            f'</div>'
-            f'<div style="display:flex;justify-content:space-between;font-size:12px;color:#4A554F;flex-wrap:wrap;gap:8px;">'
-            f'<div><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#8A5A00;margin-right:4px;"></span>{t("old_emis")}: <b>{format_inr(exist_emi)}</b></div>'
-            f'<div><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#E0A33E;margin-right:4px;"></span>{t("new_emi_label")}: <b>{format_inr(new_loan_emi)}</b></div>'
-            f'<div><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#D6EBC6;margin-right:4px;"></span>{t("left_over")}: <b>{format_inr(left_over)}</b></div>'
-            f'</div>'
-            f'</div>'
-            f'</div>'
-            f'</div>',
-            unsafe_allow_html=True,
-        )
-
-        # 2. Three stat cards in a row
         rate = float(values.get("rate", 11.0))
         months = int(values.get("tenure_months", 36))
         safe_comf = safe_loan_amount(monthly_inc, exist_emi, rate, months, 40)
         loan_asked = float(values.get("loan_amount", 0))
-        asked_badge = "✓" if loan_asked <= safe_comf else "⚠"
 
-        s_col1, s_col2, s_col3 = st.columns(3)
-        with s_col1:
-            st.markdown(
-                f'<div class="stat-box-card">'
-                f'<div>'
-                f'<div class="eyebrow-label">{t("safely_borrow_up_to")}</div>'
-                f'<div class="stat-box-num" style="color:#1F7A4D;">{format_inr(safe_comf)}</div>'
-                f'</div>'
-                f'<div style="font-size:12px;color:#4A554F;border-top:1px solid #E2E5DC;padding-top:8px;margin-top:8px;">'
-                f'{t("you_asked_for", amount=format_inr(loan_asked))} {asked_badge}'
-                f'</div>'
-                f'</div>',
-                unsafe_allow_html=True,
-            )
-        with s_col2:
-            st.markdown(
-                f'<div class="stat-box-card">'
-                f'<div>'
-                f'<div class="eyebrow-label">{t("monthly_emi")}</div>'
-                f'<div class="stat-box-num" style="color:#0F1B15;">{format_inr(summary["emi"])}</div>'
-                f'</div>'
-                f'<div style="font-size:12px;color:#4A554F;border-top:1px solid #E2E5DC;padding-top:8px;margin-top:8px;">'
-                f'{months} {t("months")} @ {rate:.1f}%'
-                f'</div>'
-                f'</div>',
-                unsafe_allow_html=True,
-            )
-        with s_col3:
-            st.markdown(
-                f'<div class="stat-box-card">'
-                f'<div>'
-                f'<div class="eyebrow-label">{t("total_interest")}</div>'
-                f'<div class="stat-box-num" style="color:#0F1B15;">{format_inr(summary["interest"])}</div>'
-                f'</div>'
-                f'<div style="font-size:12px;color:#4A554F;border-top:1px solid #E2E5DC;padding-top:8px;margin-top:8px;">'
-                f'{t("over_months", months=months)}'
-                f'</div>'
-                f'</div>',
-                unsafe_allow_html=True,
-            )
+        def _go_edit():
+            for k in [
+                "chip_loan_amt", "num_loan_amt", "chip_tenure", "select_purpose", "num_rate",
+                "chip_salary", "num_salary", "chip_emp", "chip_job",
+                "chip_existing_emi", "num_existing_emi", "chip_card_util", "chip_card_bill", "num_card_bill",
+                "chip_cibil", "num_credit_year", "chk_credit_unknown", "num_open_acc", "num_total_acc",
+                "num_mort_acc", "num_pub_rec", "num_bankruptcies",
+                "chip_age", "num_age", "chip_home"
+            ]:
+                st.session_state.pop(k, None)
+            st.session_state.view_mode = "wizard"
+            st.session_state.wizard_step = 1
+            st.rerun()
 
-        st.markdown('<div style="height: 18px;"></div>', unsafe_allow_html=True)
+        # 1. The answer (dark card): headline, colour meter, reasons, two actions
+        render_answer_card(st_status, loan_asked, cur_foir_pct, cibil_val, lenders_met, lenders_total,
+                           close_count, on_banks=lambda: go_section("banks"), on_edit=_go_edit)
+        # 2. Your loan in 3 numbers + where the salary goes
+        render_numbers_card(safe_comf, loan_asked, summary["emi"], months, rate, summary["interest"],
+                            monthly_inc, exist_emi)
+        # 3. Banks that fit (top 3 by rate) + the closest "almost" lender
+        render_banks_card(bank_results, on_all=lambda: go_section("banks"))
+        # 4. Better deal / fixes  +  what to do next
+        render_improve_and_next(st_status, cur_foir_pct, cibil_val, safe_comf, loan_asked, months,
+                                on_fixes=lambda: go_section("fixes"), on_banks=lambda: go_section("banks"),
+                                on_save=lambda: go_section("save"), on_plan=lambda: go_section("plan"))
 
-        # 3. Lenders card (First 5 rows with expand to 15)
-        render_lender_cards(bank_results)
+        # 5. How the models see you (folded, for the curious)
+        with st.expander(t("res_model_exp"), expanded=False):
+            # 4. India repayment check card: two columns
+            lang_code = "hi" if st.session_state.get("language") == "हिं" else "en"
+            india_res = assess_india_profile(values, lang=lang_code)
+            if india_res is not None:
+                band = india_res["band"]
+                band_color = {"lower": "#1F7A4D", "typical": "#B7791F", "higher": "#B5523B"}.get(band, "#B7791F")
+                band_bg = {"lower": "#E7F4DD", "typical": "#FDF1DC", "higher": "#FBE7E2"}.get(band, "#FDF1DC")
+                band_label = t(f"india_band_{band}")
 
-        st.markdown('<div style="height: 18px;"></div>', unsafe_allow_html=True)
-
-        # 4. India repayment check card: two columns
-        lang_code = "hi" if st.session_state.get("language") == "हिं" else "en"
-        india_res = assess_india_profile(values, lang=lang_code)
-        if india_res is not None:
-            band = india_res["band"]
-            band_color = {"lower": "#1F7A4D", "typical": "#B7791F", "higher": "#B5523B"}.get(band, "#B7791F")
-            band_bg = {"lower": "#E7F4DD", "typical": "#FDF1DC", "higher": "#FBE7E2"}.get(band, "#FDF1DC")
-            band_label = t(f"india_band_{band}")
-
-            with st.container(border=True):
-                col_i_left, col_i_right = st.columns([1, 1], gap="medium")
-                with col_i_left:
-                    st.markdown(f'<div class="eyebrow-label">{t("india_card_top_label")}</div>', unsafe_allow_html=True)
-                    st.markdown(
-                        f'<div style="margin: 6px 0 12px;">'
-                        f'<span style="display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;color:{band_color};background:{band_bg};">{band_label}</span>'
-                        f'</div>',
-                        unsafe_allow_html=True,
-                    )
-                    st.markdown(
-                        f'<p style="font-size:14px;color:#0F1B15;line-height:1.5;margin:8px 0 12px;">'
-                        f'{t("india_band_rate_desc", rate=india_res["band_test_rate"], avg=india_res["average"])}'
-                        f'</p>',
-                        unsafe_allow_html=True,
-                    )
-                    st.caption(t("india_card_caption"))
-
-                with col_i_right:
-                    st.markdown(f'<div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:8px;">{t("whats_affecting_this")}</div>', unsafe_allow_html=True)
-                    for r in india_res["reasons"][:3]:
-                        dir_text = "↓ lowers risk" if r["direction"] == "lowers" else "↑ raises risk"
-                        dir_color = "#1F7A4D" if r["direction"] == "lowers" else "#B5523B"
-                        assumed_tag = f' <span style="font-size:10px;color:#6B7280;background:#F3F4F6;padding:1px 5px;border-radius:4px;">{t("india_assumed_tag")}</span>' if r.get("assumed") else ""
+                with st.container(border=True):
+                    col_i_left, col_i_right = st.columns([1, 1], gap="medium")
+                    with col_i_left:
+                        st.markdown(f'<div class="eyebrow-label">{t("india_card_top_label")}</div>', unsafe_allow_html=True)
                         st.markdown(
-                            f'<div style="background:#F5F6F1;border:1px solid #E2E5DC;border-radius:10px;padding:8px 12px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;font-size:13px;">'
-                            f'<span>{r["label"]}{assumed_tag}</span>'
-                            f'<span style="color:{dir_color};font-weight:600;white-space:nowrap;">{dir_text}</span>'
+                            f'<div style="margin: 6px 0 12px;">'
+                            f'<span style="display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;color:{band_color};background:{band_bg};">{band_label}</span>'
                             f'</div>',
                             unsafe_allow_html=True,
                         )
+                        st.markdown(
+                            f'<p style="font-size:14px;color:#0F1B15;line-height:1.5;margin:8px 0 12px;">'
+                            f'{t("india_band_rate_desc", rate=india_res["band_test_rate"], avg=india_res["average"])}'
+                            f'</p>',
+                            unsafe_allow_html=True,
+                        )
+                        st.caption(t("india_card_caption"))
 
-        # 5. US second opinion expander (softly styled)
-        readiness_band = result.get("readiness_band", "fair")
-        if readiness_band in ("good", "strong"):
-            warning_label = t("warning_few")
-            warning_color = "#1F7A4D"
-        elif readiness_band in ("fair", "borderline"):
-            warning_label = t("warning_some")
-            warning_color = "#B7791F"
-        else:
-            warning_label = t("warning_several")
-            warning_color = "#B7791F"
+                    with col_i_right:
+                        st.markdown(f'<div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:8px;">{t("whats_affecting_this")}</div>', unsafe_allow_html=True)
+                        for r in india_res["reasons"][:3]:
+                            dir_text = "↓ lowers risk" if r["direction"] == "lowers" else "↑ raises risk"
+                            dir_color = "#1F7A4D" if r["direction"] == "lowers" else "#B5523B"
+                            assumed_tag = f' <span style="font-size:10px;color:#6B7280;background:#F3F4F6;padding:1px 5px;border-radius:4px;">{t("india_assumed_tag")}</span>' if r.get("assumed") else ""
+                            st.markdown(
+                                f'<div style="background:#F5F6F1;border:1px solid #E2E5DC;border-radius:10px;padding:8px 12px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;font-size:13px;">'
+                                f'<span>{r["label"]}{assumed_tag}</span>'
+                                f'<span style="color:{dir_color};font-weight:600;white-space:nowrap;">{dir_text}</span>'
+                                f'</div>',
+                                unsafe_allow_html=True,
+                            )
 
-        with st.expander(t("us_second_opinion_expander"), expanded=False):
-            st.markdown(f'<p style="font-size:13px;color:#4A554F;line-height:1.5;margin-bottom:12px;">{t("us_second_opinion_note")}</p>', unsafe_allow_html=True)
-            col_mtitle, col_mbadge = st.columns([3, 2], vertical_alignment="center")
-            with col_mtitle:
-                st.markdown(f'<h3 style="font-size:20px;margin:2px 0 6px;font-family:\'Space Grotesk\',sans-serif;color:#0F1B15;">{t("us_model_card_title")}</h3>', unsafe_allow_html=True)
-            with col_mbadge:
-                st.markdown(f'<div style="text-align:right;"><span style="display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;color:{warning_color};background:#F3F4F6;">{warning_label}</span></div>', unsafe_allow_html=True)
-            st.caption(t("us_model_card_caption"))
-            st.markdown(f'<p style="font-size:13px;color:#4A554F;line-height:1.5;margin-bottom:12px;">{t("us_model_card_desc")}</p>', unsafe_allow_html=True)
+            # 5. US second opinion expander (softly styled)
+            readiness_band = result.get("readiness_band", "fair")
+            if readiness_band in ("good", "strong"):
+                warning_label = t("warning_few")
+                warning_color = "#1F7A4D"
+            elif readiness_band in ("fair", "borderline"):
+                warning_label = t("warning_some")
+                warning_color = "#B7791F"
+            else:
+                warning_label = t("warning_several")
+                warning_color = "#B7791F"
 
-            optional_credit_feature_map = {
-                "credit_year": "credit_history_years",
-                "open_acc": "open_acc",
-                "total_acc": "total_acc",
-                "mort_acc": "mort_acc",
-                "pub_rec": "pub_rec",
-                "bankruptcies": "pub_rec_bankruptcies",
-            }
-            assumed_fields = set()
-            for prof_key, feat_key in optional_credit_feature_map.items():
-                if values.get(prof_key) == DEFAULT_PROFILE[prof_key] or (prof_key == "credit_year" and values.get("credit_unknown")):
-                    assumed_fields.add(feat_key)
+            if True:
+                st.markdown(f"#### {t('us_second_opinion_expander')}")
+                st.markdown(f'<p style="font-size:13px;color:#4A554F;line-height:1.5;margin-bottom:12px;">{t("us_second_opinion_note")}</p>', unsafe_allow_html=True)
+                col_mtitle, col_mbadge = st.columns([3, 2], vertical_alignment="center")
+                with col_mtitle:
+                    st.markdown(f'<h3 style="font-size:20px;margin:2px 0 6px;font-family:\'Space Grotesk\',sans-serif;color:#0F1B15;">{t("us_model_card_title")}</h3>', unsafe_allow_html=True)
+                with col_mbadge:
+                    st.markdown(f'<div style="text-align:right;"><span style="display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;color:{warning_color};background:#F3F4F6;">{warning_label}</span></div>', unsafe_allow_html=True)
+                st.caption(t("us_model_card_caption"))
+                st.markdown(f'<p style="font-size:13px;color:#4A554F;line-height:1.5;margin-bottom:12px;">{t("us_model_card_desc")}</p>', unsafe_allow_html=True)
 
-            st.markdown(f"#### {t('see_what_influenced')}")
-            try:
-                contributions = explain(features)
-                reasons = explain_reasons(features, contributions, assumed_fields=assumed_fields)
-                for reason in reasons:
-                    icon = "ℹ️ " if reason.get("assumed") else ("✅ " if reason["helpful"] else "⚠️ ")
-                    st.markdown(icon + reason["text"])
-                if assumed_fields:
-                    st.caption(t("assumed_values_note"))
-                st.markdown("---")
-                contribution_chart(contributions)
-            except Exception:
-                st.warning(t("explanation_error"))
+                optional_credit_feature_map = {
+                    "credit_year": "credit_history_years",
+                    "open_acc": "open_acc",
+                    "total_acc": "total_acc",
+                    "mort_acc": "mort_acc",
+                    "pub_rec": "pub_rec",
+                    "bankruptcies": "pub_rec_bankruptcies",
+                }
+                assumed_fields = set()
+                for prof_key, feat_key in optional_credit_feature_map.items():
+                    if values.get(prof_key) == DEFAULT_PROFILE[prof_key] or (prof_key == "credit_year" and values.get("credit_unknown")):
+                        assumed_fields.add(feat_key)
 
-            st.markdown(f"#### {t('risk_details')}")
-            risk_pct_str = format_risk_pct(result["risk"])
-            st.write(f"**{t('calibrated_risk')}:** {risk_pct_str}")
-            cutoff_threshold, cutoff_band = get_threshold_settings()
-            st.caption(t("cutoff_caption", threshold=cutoff_threshold, band=cutoff_band, class_name=t("outcome_charged_off")))
-            st.caption(t("model_warning"))
+                st.markdown(f"#### {t('see_what_influenced')}")
+                try:
+                    contributions = explain(features)
+                    reasons = explain_reasons(features, contributions, assumed_fields=assumed_fields)
+                    for reason in reasons:
+                        icon = "ℹ️ " if reason.get("assumed") else ("✅ " if reason["helpful"] else "⚠️ ")
+                        st.markdown(icon + reason["text"])
+                    if assumed_fields:
+                        st.caption(t("assumed_values_note"))
+                    st.markdown("---")
+                    contribution_chart(contributions)
+                except Exception:
+                    st.warning(t("explanation_error"))
 
-        # 6. Next-step banner: pick most useful next action
-        if st_status == "good":
-            banner_title = t("next_get_docs")
-            banner_sub = t("next_get_docs_sub")
-            banner_btn = t("action_go_to_guide")
-            target_href = "/Guide"
-        else:
-            banner_title = t("next_see_fixes")
-            banner_sub = t("next_see_fixes_sub")
-            banner_btn = t("action_go_to_fixes")
-            target_href = None
+                st.markdown(f"#### {t('risk_details')}")
+                risk_pct_str = format_risk_pct(result["risk"])
+                st.write(f"**{t('calibrated_risk')}:** {risk_pct_str}")
+                cutoff_threshold, cutoff_band = get_threshold_settings()
+                st.caption(t("cutoff_caption", threshold=cutoff_threshold, band=cutoff_band, class_name=t("outcome_charged_off")))
+                st.caption(t("model_warning"))
 
-        st.markdown(
-            f'<div class="next-step-banner">'
-            f'<div>'
-            f'<div style="font-size:18px;font-weight:700;font-family:\'Space Grotesk\',sans-serif;margin-bottom:4px;">{banner_title}</div>'
-            f'<div style="font-size:13px;color:#A1A9A4;">{banner_sub}</div>'
-            f'</div>'
-            f'<div>'
-            + (f'<a href="{target_href}" target="_self" style="background:#C6F24E;color:#0F1B15;font-weight:700;padding:12px 20px;border-radius:12px;text-decoration:none;display:inline-block;font-size:14px;box-shadow:0 4px 12px rgba(198,242,78,0.3);">{banner_btn}</a>' if target_href else '') +
-            f'</div>'
-            f'</div>',
-            unsafe_allow_html=True,
-        )
-        if not target_href:
-            if st.button(banner_btn, type="primary", use_container_width=True, key="btn_next_action_step"):
-                go_section("fixes")
-
-        if st.button(t("next_to_banks"), type="secondary", use_container_width=True, key="btn_next_banks"):
-            go_section("banks")
 
     # ==================== Section 2: Banks ====================
     elif cur_sec == "banks":

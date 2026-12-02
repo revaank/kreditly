@@ -89,7 +89,7 @@ class TestFlow(unittest.TestCase):
         self.assertEqual(round(summary["emi"]), 9822)
 
         # Result section: Next to banks
-        at.button(key="btn_next_banks").click().run()
+        at.button(key="res_btn_all_banks").click().run()
         self.assertFalse(at.exception)
         self.assertEqual(at.session_state["results_section"], "banks")
 
