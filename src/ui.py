@@ -64,6 +64,30 @@ body {
   z-index: 0;
 }
 
+/* Landing page only: moving aurora glow + fine grid spotlight */
+.stApp:has(.home-hero-container)::before{
+  background-image:linear-gradient(rgba(15,27,21,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(15,27,21,.055) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 75% 60% at 62% 28%,#000 0%,rgba(0,0,0,.45) 45%,transparent 75%),radial-gradient(ellipse 45% 40% at 12% 88%,rgba(0,0,0,.7) 0%,transparent 70%);
+  mask-image:radial-gradient(ellipse 75% 60% at 62% 28%,#000 0%,rgba(0,0,0,.45) 45%,transparent 75%),radial-gradient(ellipse 45% 40% at 12% 88%,rgba(0,0,0,.7) 0%,transparent 70%);
+}
+.stApp:has(.home-hero-container)::after{
+  content:"";position:fixed;inset:-15%;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(38% 34% at 72% 22%,rgba(198,242,78,.42),transparent 70%),
+    radial-gradient(30% 30% at 88% 58%,rgba(74,214,140,.22),transparent 70%),
+    radial-gradient(36% 32% at 14% 82%,rgba(198,242,78,.34),transparent 70%),
+    radial-gradient(28% 26% at 30% 96%,rgba(74,214,140,.18),transparent 70%),
+    radial-gradient(26% 24% at 40% 12%,rgba(242,240,140,.20),transparent 70%);
+  filter:blur(30px);
+  animation:kAurora 24s ease-in-out infinite alternate;
+}
+@keyframes kAurora{
+  0%{transform:translate3d(0,0,0) rotate(0deg) scale(1);}
+  50%{transform:translate3d(-4%,3%,0) rotate(6deg) scale(1.06);}
+  100%{transform:translate3d(3%,-2%,0) rotate(-4deg) scale(1.02);}
+}
+@media (prefers-reduced-motion:reduce){.stApp:has(.home-hero-container)::after{animation:none;}}
 /* Make ALL Streamlit wrappers transparent */
 [data-testid="stAppViewContainer"],
 [data-testid="stMain"],

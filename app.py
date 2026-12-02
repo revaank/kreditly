@@ -111,35 +111,8 @@ with col_left:
     st.markdown('</div>', unsafe_allow_html=True)
 
 with col_right:
-    st.markdown(
-        f'<div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 24px 60px -30px rgba(15,27,21,0.35)">'
-        f'<div style="display: flex; justify-content: space-between; align-items: center">'
-        f'<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase" class="muted">{t("home_card_result")}</span>'
-        f'<span style="font-size: 12px; font-weight: 600; background: #E7F4DD; color: #1F7A4D; padding: 5px 10px; border-radius: 999px">{t("home_card_example")}</span>'
-        f'</div>'
-        f'<div style="display: flex; align-items: center; gap: 14px">'
-        f'<span style="width: 44px; height: 44px; border-radius: 50%; background: #1F7A4D; color: #FFFFFF; display: grid; place-items: center; font-size: 22px">✓</span>'
-        f'<h2 class="sg" style="margin: 0; font-size: 26px; line-height: 1.15">{t("home_card_title")}</h2>'
-        f'</div>'
-        f'<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">'
-        f'<div style="background: #F5F6F1; border-radius: 14px; padding: 16px"><div style="font-size: 13px" class="muted">{t("home_card_safely_borrow")}</div><div class="sg" style="font-size: 26px; font-weight: 700; color: #1F7A4D">{t("home_card_safely_borrow_val")}</div></div>'
-        f'<div style="background: #F5F6F1; border-radius: 14px; padding: 16px"><div style="font-size: 13px" class="muted">{t("home_card_lenders_matched")}</div><div class="sg" style="font-size: 26px; font-weight: 700">{t("home_card_lenders_matched_val")}</div></div>'
-        f'</div>'
-        f'<div>'
-        f'<div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px"><span class="muted">{t("home_card_salary_emi")}</span><strong>{t("home_card_salary_emi_val")}</strong></div>'
-        f'<div style="height: 10px; border-radius: 99px; background: #E9ECE4; overflow: hidden"><div style="width: 23%; height: 100%; background: #1F7A4D"></div></div>'
-        f'<div style="font-size: 12px; margin-top: 6px" class="muted">{t("home_card_foir_caption")}</div>'
-        f'</div>'
-        f'<div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 600">'
-        f'<span style="background: #E7F4DD; color: #1F7A4D; padding: 6px 10px; border-radius: 8px">● SBI</span>'
-        f'<span style="background: #E7F4DD; color: #1F7A4D; padding: 6px 10px; border-radius: 8px">● HDFC</span>'
-        f'<span style="background: #E7F4DD; color: #1F7A4D; padding: 6px 10px; border-radius: 8px">● ICICI</span>'
-        f'<span style="background: #FDF1DC; color: #8A5A00; padding: 6px 10px; border-radius: 8px">● IndusInd</span>'
-        f'<span style="padding: 6px 4px" class="muted">{t("home_card_more_lenders")}</span>'
-        f'</div>'
-        f'</div>',
-        unsafe_allow_html=True,
-    )
+    from src.hero3d import render_hero_card
+    render_hero_card()
 
 st.markdown('</div>', unsafe_allow_html=True)
 
