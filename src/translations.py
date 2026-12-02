@@ -1568,3 +1568,27 @@ HI.update({
  "res_x_save":"अपना परिणाम सहेजें या शेयर करें","res_x_save_btn":"सहेजें →",
  "res_model_exp":"हमारे मॉडल आपको कैसे देखते हैं (जानकारी के लिए)",
 })
+
+# ---- Result sections: new look ----
+EN.update({"res_from":"from","res_fit":"Fit you","res_close_l":"Close","res_notyet_l":"Not yet","res_limited_l":"Few rules published",
+ "res_f_all":"All","res_filter":"Show","res_none_here":"No lenders in this group.",
+ "res_st_meets":"Fits you","res_st_close":"Close","res_st_not_yet":"Not yet","res_st_limited":"Few rules published",
+ "res_topfix":"YOUR TOP FIX","res_try_plan":"Try it in the planner →","res_more_fixes":"More ways to improve","res_lender_fixes":"Lender-specific tips",
+ "res_terms_title":"EMI for every term","res_terms_sub":"For a loan of {amt}. Longer terms lower the EMI but cost more interest.","res_interest_short":"interest",
+ "res_plan_controls":"Change the numbers","res_plan_controls_sub":"Move a slider and the comparison below updates straight away.",
+ "res_cmp_title":"Before and after","res_cmp_now":"NOW","res_cmp_after":"WITH YOUR CHANGES",
+ "res_salary_on_emi":"Salary on EMIs","res_lenders_fit":"Lenders that fit",
+ "res_risk_down":"Our model also sees about {pts} points less risk with these changes.","res_risk_up":"Our model also sees about {pts} points more risk with these changes.",
+ "res_save_share":"Save or share","res_save_share_sub":"Download a summary to take to the bank, or send it to someone you trust.",
+ "res_save_more":"Change your answers","res_save_more_sub":"Edit what you entered, or start a fresh check.","res_rbi":"Stay safe:"})
+HI.update({"res_from":"से","res_fit":"उपयुक्त","res_close_l":"करीब","res_notyet_l":"अभी नहीं","res_limited_l":"कम नियम प्रकाशित",
+ "res_f_all":"सभी","res_filter":"दिखाएँ","res_none_here":"इस समूह में कोई ऋणदाता नहीं।",
+ "res_st_meets":"उपयुक्त","res_st_close":"करीब","res_st_not_yet":"अभी नहीं","res_st_limited":"कम नियम प्रकाशित",
+ "res_topfix":"सबसे ज़रूरी सुधार","res_try_plan":"प्लानर में आज़माएँ →","res_more_fixes":"सुधार के और तरीके","res_lender_fixes":"ऋणदाता से जुड़े सुझाव",
+ "res_terms_title":"हर अवधि की किस्त","res_terms_sub":"{amt} के लोन के लिए। लंबी अवधि में किस्त कम पर ब्याज ज़्यादा।","res_interest_short":"ब्याज",
+ "res_plan_controls":"अंक बदलें","res_plan_controls_sub":"स्लाइडर बदलें, नीचे की तुलना तुरंत बदलेगी।",
+ "res_cmp_title":"पहले और बाद में","res_cmp_now":"अभी","res_cmp_after":"आपके बदलाव के साथ",
+ "res_salary_on_emi":"वेतन में किस्तें","res_lenders_fit":"उपयुक्त ऋणदाता",
+ "res_risk_down":"इन बदलावों से हमारा मॉडल लगभग {pts} अंक कम जोखिम देखता है।","res_risk_up":"इन बदलावों से हमारा मॉडल लगभग {pts} अंक ज़्यादा जोखिम देखता है।",
+ "res_save_share":"सहेजें या शेयर करें","res_save_share_sub":"बैंक ले जाने के लिए सारांश डाउनलोड करें, या किसी भरोसेमंद व्यक्ति को भेजें।",
+ "res_save_more":"अपने जवाब बदलें","res_save_more_sub":"जो भरा उसे बदलें, या नई जाँच शुरू करें।","res_rbi":"सुरक्षित रहें:"})

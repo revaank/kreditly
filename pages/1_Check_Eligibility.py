@@ -629,11 +629,8 @@ else:
         met_count = count_meets(bank_results)
         total_count = len(bank_results)
         st.markdown(f"### {t('bank_summary', count=met_count, total=total_count)}")
-        rules_meta = load_bank_rules()
-        disclaimer_text = rules_meta.get("disclaimer_hi") if st.session_state.get("language") == "हिं" and rules_meta.get("disclaimer_hi") else rules_meta.get("disclaimer", t("bank_disclaimer"))
-        st.caption(disclaimer_text)
-
-        render_lender_cards(bank_results)
+        from src.sections_view import render_banks_section
+        render_banks_section(bank_results)
 
         if st.button(t("next_to_fixes"), type="primary", use_container_width=True, key="btn_next_fixes"):
             go_section("fixes")
@@ -692,33 +689,15 @@ else:
                             "is_top": False,
                         })
 
-        if action_items:
-            for idx, item in enumerate(action_items, start=1):
-                is_first = (idx == 1)
-                bg_style = "background:#F1F9DF;border:2px solid #0F1B15;" if is_first else "background:#fff;border:1px solid #E2E5DC;"
-                tag_badge = f'<span style="background:#0F1B15;color:#C6F24E;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;">{t("top_action_badge")}</span>' if is_first else ''
-                st.markdown(
-                    f'<div style="{bg_style} border-radius:16px;padding:18px;margin-bottom:12px;">'
-                    f'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">'
-                    f'<span style="font-weight:800;color:#52751E;font-size:12px;letter-spacing:0.08em;">ACTION {idx:02d}</span>'
-                    f'{tag_badge}'
-                    f'</div>'
-                    f'<p style="font-size:15px;font-weight:600;color:#0F1B15;margin:4px 0 6px;">{item["text"]}</p>'
-                    f'<div style="font-size:12px;color:#4A554F;">{item["note"]}</div>'
-                    f'</div>',
-                    unsafe_allow_html=True,
-                )
-        else:
-            st.info(t("no_fixes_needed"))
+        from src.sections_view import render_fixes_section
+        render_fixes_section(action_items, on_plan=lambda: go_section("plan"))
 
         if st.button(t("next_to_plan"), type="primary", use_container_width=True, key="btn_next_plan"):
             go_section("plan")
 
     # ==================== Section 4: Plan ====================
     elif cur_sec == "plan":
-        render_emi_planner(values["loan_amount"], values["rate"], values["tenure_months"])
-
-        section_title(t("whatif"))
+        from src.sections_view import render_plan_compare, render_term_strip
         signature = tuple(values.get(k) for k in ("monthly_income", "annual_income", "loan_amount", "tenure_months", "existing_emi", "revol_util"))
         if st.session_state.get("whatif_signature") != signature:
             reset_whatif()
@@ -739,7 +718,8 @@ else:
         if int(st.session_state.get("whatif_tenure", values["tenure_months"])) not in tenure_options:
             st.session_state["whatif_tenure"] = 36
 
-        with st.container(border=True):
+        with st.container(key="sv_plan"):
+            st.markdown(f'<div class="sv-card-h">{t("res_plan_controls")}</div><div class="sv-card-sub">{t("res_plan_controls_sub")}</div>', unsafe_allow_html=True)
             col1, col2 = st.columns(2)
             with col1:
                 monthly_salary = st.slider(
@@ -814,13 +794,25 @@ else:
             new_emi = loan_summary(loan, values["rate"], tenure)["emi"]
             new_foir = foir(monthly_salary, emi_old, new_emi)
 
-            if new_result:
-                render_whatif_result(new_result, result)
-                status_label = t(f"readiness_{new_result.get('readiness_band', 'fair')}")
-                st.caption(f"{t('monthly_emi')}: {format_inr(new_emi)} · {t('salary_emi')}: {new_foir:.1f}% · {status_label}")
+            st.button(t("reset"), on_click=reset_whatif, key="btn_reset_whatif", type="tertiary")
 
-            st.button(t("reset"), on_click=reset_whatif, key="btn_reset_whatif")
-            render_bank_results(new_values, compact=True)
+        # Before -> after comparison, then the EMI for every term
+        _b_inc = float(values.get("annual_income", 0)) / 12.0
+        _b_old = float(values.get("existing_emi", 0))
+        _b_foir = total_foir(_b_inc, _b_old, summary["emi"])
+        _b_met, _b_total = count_meets(bank_results), len(bank_results)
+        _cibil = values.get("cibil_index") if values.get("cibil_index") is not None else values.get("cibil")
+        _before = {"status": standing(_b_foir, _cibil, _b_met, _b_total), "emi": summary["emi"], "foir": _b_foir,
+                   "met": _b_met, "total": _b_total}
+        _risk_line = ""
+        if new_result:
+            _pts = round((float(new_result["risk"]) - float(result["risk"])) * 100)
+            if _pts < 0:
+                _risk_line = t("res_risk_down", pts=abs(_pts))
+            elif _pts > 0:
+                _risk_line = t("res_risk_up", pts=_pts)
+        render_plan_compare(_before, new_values, monthly_salary, emi_old, new_emi, _cibil, _risk_line)
+        render_term_strip(loan, values["rate"], tenure)
 
         if st.button(t("next_to_save"), type="primary", use_container_width=True, key="btn_next_save"):
             go_section("save")
@@ -832,7 +824,9 @@ else:
 
         report = build_download_report(result, summary, ratio, bank_results)
 
-        col_dl, col_wa = st.columns(2)
+        _share = st.container(key="sv_save_share")
+        _share.markdown(f'<div class="sv-card-h">{t("res_save_share")}</div><div class="sv-card-sub">{t("res_save_share_sub")}</div>', unsafe_allow_html=True)
+        col_dl, col_wa = _share.columns(2)
         with col_dl:
             st.download_button(
                 t("download"),
@@ -847,8 +841,9 @@ else:
             wa_text = quote(t("wa_summary", band=band_str))
             st.link_button(t("whatsapp"), f"https://wa.me/?text={wa_text}", use_container_width=True)
 
-        st.markdown("---")
-        col_edit, col_restart = st.columns(2)
+        _more = st.container(key="sv_save_more")
+        _more.markdown(f'<div class="sv-card-h">{t("res_save_more")}</div><div class="sv-card-sub">{t("res_save_more_sub")}</div>', unsafe_allow_html=True)
+        col_edit, col_restart = _more.columns(2)
         with col_edit:
             if st.button(t("edit_details"), use_container_width=True, key="btn_edit_answers"):
                 for k in [
@@ -881,7 +876,7 @@ else:
                 reset_whatif()
                 st.rerun()
 
-        st.info(f"🛡️ **RBI Safety Reminder:** {t('bank_footer')}")
+        st.markdown(f'<div class="sv-rbi"><b>{t("res_rbi")}</b> {t("bank_footer")}</div>', unsafe_allow_html=True)
 
     render_feedback("results")
     footer()
