@@ -971,8 +971,8 @@ div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-s
 [class*="st-key-res_head_"] button[data-testid="stBaseButton-tertiary"] p{color:#1F7A4D !important;font-weight:700 !important;font-size:14px !important;font-family:'Plus Jakarta Sans','Mukta',sans-serif !important;}
 [class*="st-key-res_head_"] [data-testid="stMarkdown"],[class*="st-key-res_head_"] [data-testid="stMarkdownContainer"]{margin-bottom:0 !important;}
 .res-sec-title{font-family:'Plus Jakarta Sans','Mukta',sans-serif !important;font-size:30px;font-weight:800;letter-spacing:-1px;color:#0F1B15;margin-top:10px;line-height:1.15;}
-.res-sec-sub{font-family:'Plus Jakarta Sans','Mukta',sans-serif !important;font-size:14.5px;color:#6B766F;margin-top:6px;}
-.stMain:has(.st-key-res_nav) .block-container :is(p,li,label,span,button):not([data-testid="stIconMaterial"]):not([class*="material"]){font-family:'Plus Jakarta Sans','Mukta',sans-serif !important;}
+.res-sec-sub{font-family:'Plus Jakarta Sans','Mukta',sans-serif !important;font-size:14.5px;color:#6B766F;margin:6px 0 18px;}
+.stMain:has(.st-key-res_nav) .block-container :is(p,li,label,span,button,div,a,b,em,small,strong):not([data-testid="stIconMaterial"]):not([class*="material"]):not(.ra-track *){font-family:'Plus Jakarta Sans','Mukta',sans-serif !important;}
 .stMain:has(.st-key-res_nav) .block-container button[data-testid="stBaseButton-primary"]{background:#0F1B15 !important;border-color:#0F1B15 !important;border-radius:999px !important;box-shadow:none !important;}
 .stMain:has(.st-key-res_nav) .block-container button[data-testid="stBaseButton-primary"] p{color:#FFFFFF !important;font-weight:700 !important;}
 .stMain:has(.st-key-res_nav) .block-container button[data-testid="stBaseButton-secondary"]{border-radius:999px !important;}
@@ -994,8 +994,10 @@ div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-s
 .st-key-sv_filter [data-testid="stButtonGroup"] button[data-testid="stBaseButton-segmented_controlActive"]{background:#0F1B15 !important;border-color:#0F1B15 !important;}
 .st-key-sv_filter [data-testid="stButtonGroup"] button[data-testid="stBaseButton-segmented_controlActive"] p{color:#FFFFFF !important;}
 .st-key-sv_banks{padding:6px 10px !important;}
-.st-key-sv_banks [class*="st-key-lend_"]{gap:0 !important;border-bottom:1px solid #EEF0EA;}
-.st-key-sv_banks [class*="st-key-lend_"]:last-child{border-bottom:none;}
+.st-key-sv_banks [class*="st-key-lend_"]{gap:0 !important;box-shadow:0 1px 0 #EEF0EA;}
+.sv-group{font-family:'Plus Jakarta Sans','Mukta',sans-serif !important;display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.12em;color:#6B766F;padding:16px 14px 6px;}
+.sv-group i{width:8px;height:8px;border-radius:50%;}
+.sv-group i.g{background:#4AD68C;}.sv-group i.a{background:#F2B544;}.sv-group i.r{background:#E8675B;}.sv-group i.n{background:#B4BCB6;}
 .st-key-sv_banks [class*="st-key-lend_"] [data-testid="stExpander"] details{border:none !important;background:transparent !important;border-radius:14px !important;}
 .st-key-sv_banks [class*="st-key-lend_"] [data-testid="stExpander"] summary{padding:15px 14px !important;border-radius:14px !important;}
 .st-key-sv_banks [class*="st-key-lend_"] [data-testid="stExpander"] summary:hover{background:#F7F8F4 !important;}
@@ -1009,6 +1011,11 @@ div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-s
 .st-key-sv_banks [class*="st-key-lend_not_yet"] summary [data-testid="stMarkdownContainer"]::before{background:#E8675B;box-shadow:0 0 0 4px rgba(232,103,91,.18);}
 .st-key-sv_banks [class*="st-key-lend_"] [data-testid="stExpanderDetails"]{padding:4px 14px 16px !important;}
 /* ---------- Result sections: cards ---------- */
+.sv-card{margin-top:16px !important;}
+.st-key-sv_plan,.st-key-sv_save_more{margin-bottom:2px;}
+.stMain:has(.st-key-res_nav) [class*="st-key-btn_next_"] button{background:#FFFFFF !important;border:1px solid #E2E5DC !important;border-radius:999px !important;min-height:48px;box-shadow:0 1px 2px rgba(15,27,21,.05) !important;margin-top:10px;}
+.stMain:has(.st-key-res_nav) [class*="st-key-btn_next_"] button p{color:#0F1B15 !important;font-weight:700 !important;}
+.stMain:has(.st-key-res_nav) [class*="st-key-btn_next_"] button:hover{border-color:#0F1B15 !important;}
 .st-key-sv_filter [data-testid="stButtonGroup"] button{border-radius:999px !important;margin-right:6px;border:1px solid #E2E5DC !important;background:#FFFFFF !important;min-height:36px;}
 .st-key-sv_filter [data-testid="stButtonGroup"] button p{color:#4A554F !important;font-weight:600 !important;}
 .st-key-sv_filter [data-testid="stButtonGroup"] button[data-testid="stBaseButton-segmented_controlActive"]{background:#0F1B15 !important;border-color:#0F1B15 !important;}

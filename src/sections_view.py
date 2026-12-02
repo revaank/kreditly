@@ -83,8 +83,14 @@ def render_banks_section(bank_results: list[dict]):
     with st.container(key="sv_banks"):
         if not shown:
             st.markdown(f'<div class="res-empty">{t("res_none_here")}</div>', unsafe_allow_html=True)
+        last_group = None
         for lender in shown:
             status = lender.get("status")
+            if status != last_group:
+                last_group = status
+                n = counts.get(status, 0)
+                dot = {"meets": "g", "close": "a", "not_yet": "r"}.get(status, "n")
+                st.markdown(f'<div class="sv-group"><i class="{dot}"></i>{t(f"res_grp_{status}").upper()} · {n}</div>', unsafe_allow_html=True)
             label = f"**{lender['name']}**  ·  {t(f'res_st_{status}')}  ·  {_rate_text(lender)}"
             with st.container(key=f"lend_{status}_{lender['id']}"):
                 with st.expander(label):

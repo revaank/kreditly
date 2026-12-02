@@ -1598,3 +1598,7 @@ EN.update({"res_back":"← Back to my result","res_sec_banks":"Compare all {n} l
  "res_sec_plan":"Try different amounts and months","res_sec_plan_sub":"See how your EMI and answer change before you apply.","res_sec_save":"Save or share your result"})
 HI.update({"res_back":"← मेरे परिणाम पर वापस","res_sec_banks":"सभी {n} ऋणदाताओं की तुलना करें","res_sec_fixes":"अपनी संभावना कैसे बढ़ाएँ",
  "res_sec_plan":"अलग राशि और अवधि आज़माएँ","res_sec_plan_sub":"आवेदन से पहले देखें कि आपकी किस्त और जवाब कैसे बदलते हैं।","res_sec_save":"अपना परिणाम सहेजें या शेयर करें"})
+
+# ---- Lender list group labels ----
+EN.update({"res_grp_meets":"Fit you","res_grp_close":"Close · one rule to check","res_grp_not_yet":"Not yet","res_grp_limited":"Few rules published"})
+HI.update({"res_grp_meets":"उपयुक्त","res_grp_close":"करीब · एक नियम जाँचें","res_grp_not_yet":"अभी नहीं","res_grp_limited":"कम नियम प्रकाशित"})
