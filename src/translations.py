@@ -1606,3 +1606,9 @@ HI.update({"res_grp_meets":"उपयुक्त","res_grp_close":"करीब
 # ---- Lender filter strip ----
 EN.update({"res_f_all_lenders":"All lenders","res_limited_short":"Few rules"})
 HI.update({"res_f_all_lenders":"सभी ऋणदाता","res_limited_short":"कम नियम"})
+
+# ---- Next buttons match the step names ----
+EN.update({"next_to_banks":"Next: Banks →","next_to_fixes":"Next: Fixes →","next_to_plan":"Next: Plan →","next_to_save":"Next: Save →",
+ "res_topfix_optional":"OPTIONAL · TO LOWER YOUR RISK EVEN MORE"})
+HI.update({"next_to_banks":"आगे: बैंक →","next_to_fixes":"आगे: सुधार →","next_to_plan":"आगे: योजना →","next_to_save":"आगे: सहेजें →",
+ "res_topfix_optional":"वैकल्पिक · जोखिम और कम करने के लिए"})

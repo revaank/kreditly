@@ -158,12 +158,12 @@ with tab_docs:
 
     total_docs = len(active_keys)
     progress_val = checked_count / total_docs
-    st.progress(progress_val)
+    st.markdown(f'<div style="height:10px;background:#E9ECE4;border-radius:999px;overflow:hidden;margin-top:12px;"><div style="height:100%;width:{progress_val*100:.0f}%;background:#1F7A4D;border-radius:999px;"></div></div>', unsafe_allow_html=True)
     st.markdown(f'<div style="font-size:14px;font-weight:600;color:var(--ink);margin:8px 0;">📋 {t("docs_ready_count", ready=checked_count, total=total_docs)}</div>', unsafe_allow_html=True)
     if checked_count == total_docs:
         st.markdown(f'<div style="background:#E7F4DD;border:1px solid #1F7A4D;border-radius:12px;padding:12px 16px;color:#1F7A4D;font-weight:700;margin-bottom:12px;">🎉 You\'re ready to apply! All essential documents are checked.</div>', unsafe_allow_html=True)
 
-    st.info(f"ℹ️ {t('docs_note')}")
+    st.markdown(f'<div style="font-size:13px;color:#4A554F;background:#F1F9DF;border-radius:12px;padding:12px 16px;margin-top:4px;">{t("docs_note")}</div>', unsafe_allow_html=True)
 
 st.markdown('</div>', unsafe_allow_html=True)
 footer()

@@ -1,6 +1,8 @@
 """About Kreditly: mission, analytical methodology, privacy policy, and limits."""
 from __future__ import annotations
 
+import re
+
 import streamlit as st
 from src.bank_checker import load_bank_rules
 from src.translations import t
@@ -39,7 +41,9 @@ with col_a2:
 # 2. How it works (Full-width card with 4 numbered rows)
 with st.container(border=True):
     st.markdown(f'<div class="wizard-card-title" style="font-size:20px !important;margin-bottom:12px !important;">⚙️ {t("about_how_title")}</div>', unsafe_allow_html=True)
-    st.markdown(f'<div style="font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:14px;">{t("about_how_body", last_checked=last_checked)}</div>', unsafe_allow_html=True)
+    _how = t("about_how_body", last_checked=last_checked)
+    _how = re.sub(r"\*\*(.+?)\*\*", r"<b style='color:#0F1B15'>\1</b>", _how).replace("\n", "<br>")
+    st.markdown(f'<div style="font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:14px;">{_how}</div>', unsafe_allow_html=True)
     
     col_btn_m, _ = st.columns([1.5, 2])
     with col_btn_m:

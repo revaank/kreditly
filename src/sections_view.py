@@ -95,14 +95,14 @@ def render_banks_section(bank_results: list[dict]):
     st.markdown(f'<div class="sv-disclaimer">{disclaimer}</div>', unsafe_allow_html=True)
 
 
-def render_fixes_section(action_items: list[dict], on_plan):
+def render_fixes_section(action_items: list[dict], on_plan, optional: bool = False):
     if not action_items:
         st.markdown(f'<div class="sv-allgood"><b>✓</b>{t("no_fixes_needed")}</div>', unsafe_allow_html=True)
         return
     top, rest = action_items[0], action_items[1:]
     with st.container(key="sv_topfix"):
         st.markdown(
-            f'<div class="ra-eyebrow">{t("res_topfix")}</div>'
+            f'<div class="ra-eyebrow">{t("res_topfix_optional") if optional else t("res_topfix")}</div>'
             f'<div class="sv-top-text">{top["text"]}</div>'
             f'<div class="sv-top-note">{top["note"]}</div>',
             unsafe_allow_html=True,

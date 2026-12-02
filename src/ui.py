@@ -1118,12 +1118,12 @@ div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-s
 .ra-reasons i.g{background:#4AD68C;}.ra-reasons i.a{background:#F2B544;}.ra-reasons i.r{background:#E8675B;}.ra-reasons i.n{background:#8FA197;}
 .ra-reasons b{color:#FFFFFF;}.ra-reasons em{font-style:normal;color:#8FA197;}
 .st-key-res_answer div[data-testid="stHorizontalBlock"]{position:relative;z-index:1;margin-top:20px;}
-.st-key-res_answer button[data-testid="stBaseButton-primary"]{background:#C6F24E !important;border:none !important;border-radius:999px !important;min-height:46px;box-shadow:none !important;}
-.st-key-res_answer button[data-testid="stBaseButton-primary"] p{color:#0F1B15 !important;font-weight:800 !important;font-size:14px !important;}
-.st-key-res_answer button[data-testid="stBaseButton-primary"]:hover{background:#D4F86E !important;}
-.st-key-res_answer button[data-testid="stBaseButton-secondary"]{background:transparent !important;border:1px solid rgba(255,255,255,.28) !important;border-radius:999px !important;min-height:46px;}
-.st-key-res_answer button[data-testid="stBaseButton-secondary"] p{color:#FFFFFF !important;font-weight:700 !important;font-size:14px !important;}
-.st-key-res_answer button[data-testid="stBaseButton-secondary"]:hover{border-color:rgba(255,255,255,.5) !important;background:rgba(255,255,255,.04) !important;}
+.stMain .block-container .st-key-res_answer button[data-testid="stBaseButton-primary"]{background:#C6F24E !important;border:none !important;border-radius:999px !important;min-height:46px;box-shadow:none !important;}
+.stMain .block-container .st-key-res_answer button[data-testid="stBaseButton-primary"] p{color:#0F1B15 !important;font-weight:800 !important;font-size:14px !important;}
+.stMain .block-container .st-key-res_answer button[data-testid="stBaseButton-primary"]:hover{background:#D4F86E !important;}
+.stMain .block-container .st-key-res_answer button[data-testid="stBaseButton-secondary"]{background:transparent !important;border:1px solid rgba(255,255,255,.28) !important;border-radius:999px !important;min-height:46px;}
+.stMain .block-container .st-key-res_answer button[data-testid="stBaseButton-secondary"] p{color:#FFFFFF !important;font-weight:700 !important;font-size:14px !important;}
+.stMain .block-container .st-key-res_answer button[data-testid="stBaseButton-secondary"]:hover{border-color:rgba(255,255,255,.5) !important;background:rgba(255,255,255,.04) !important;}
 .res-card,.st-key-res_banks,.st-key-res_improve,.st-key-res_next{background:#FFFFFF !important;border-radius:22px !important;box-shadow:0 1px 2px rgba(15,27,21,.06),0 12px 36px rgba(15,27,21,.08) !important;padding:26px 30px !important;}
 .res-card{margin-top:4px;}
 .st-key-res_banks,.st-key-res_improve,.st-key-res_next{gap:8px !important;}
@@ -1168,7 +1168,7 @@ div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"] .wizard-s
 .st-key-res_improve button[data-testid="stBaseButton-tertiary"] p,.st-key-res_next button[data-testid="stBaseButton-tertiary"] p,.st-key-res_next div[data-testid="stPageLink"] a p,.st-key-res_next div[data-testid="stPageLink"] a span{color:#1F7A4D !important;font-weight:700 !important;font-size:12.8px !important;}
 .st-key-res_next div[data-testid="stPageLink"] a:hover{background:transparent !important;}
 .st-key-res_next div[data-testid="stPageLink"]{margin:0 !important;}
-.res-link{display:inline-block;padding-left:32px;color:#1F7A4D !important;font-weight:700;font-size:12.8px;text-decoration:none !important;}
+.stMain .block-container .res-link{display:inline-block;padding-left:32px;color:#1F7A4D !important;font-weight:700;font-size:12.8px;text-decoration:none !important;}
 .res-link:hover{text-decoration:underline !important;}
 .st-key-res_answer,.st-key-res_banks,.st-key-res_improve,.st-key-res_next{box-sizing:border-box !important;}
 .st-key-res_banks{margin-top:10px;}
@@ -1447,7 +1447,7 @@ def render_feedback(key: str):
         )
         return
 
-    col_q, col_w = st.columns([2.5, 4.5], vertical_alignment="center")
+    col_q, col_w = st.columns([1.15, 6], vertical_alignment="center")
     with col_q:
         st.markdown(f'<span style="font-size:14px;color:#4A554F;font-weight:600;">{t("feedback_helpful_q")}</span>', unsafe_allow_html=True)
     with col_w:

@@ -691,7 +691,11 @@ else:
                         })
 
         from src.sections_view import render_fixes_section
-        render_fixes_section(action_items, on_plan=lambda: go_section("plan"))
+        _fx_inc = float(values.get("annual_income", 0)) / 12.0
+        _fx_foir = total_foir(_fx_inc, float(values.get("existing_emi", 0)), summary["emi"])
+        _fx_cibil = values.get("cibil_index") if values.get("cibil_index") is not None else values.get("cibil")
+        _fx_good = standing(_fx_foir, _fx_cibil, count_meets(bank_results), len(bank_results)) == "good"
+        render_fixes_section(action_items, on_plan=lambda: go_section("plan"), optional=_fx_good)
 
         if st.button(t("next_to_plan"), type="primary", use_container_width=True, key="btn_next_plan"):
             go_section("plan")

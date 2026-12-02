@@ -144,8 +144,6 @@ def _tips(status, foir_pct, cibil_val, safe_amt, loan_asked, months):
     if norm == "no_history":
         tips.append((t("res_t_history"), t("res_t_history_sub")))
     tips.append((t("res_t_one"), t("res_t_one_sub")))
-    if status == "good" and months < 48 and len(tips) < 2:
-        tips.append((t("res_t_tenure", m=48), t("res_t_tenure_sub")))
     return tips[:3]
 
 
