@@ -9,7 +9,6 @@ from src.finance import format_inr, loan_summary
 from src.readiness import standing
 from src.translations import t
 
-STATUS_DOT = {"meets": "🟢", "close": "🟠", "not_yet": "🔴", "limited": "⚪"}
 STATUS_ORDER = {"meets": 0, "close": 1, "not_yet": 2, "limited": 3}
 LEVEL = {"good": "g", "almost": "a", "work": "r"}
 
@@ -74,23 +73,24 @@ def render_banks_section(bank_results: list[dict]):
     )
     options = ["all", "meets", "close", "not_yet"]
     labels = {"all": t("res_f_all"), "meets": t("res_fit"), "close": t("res_close_l"), "not_yet": t("res_notyet_l")}
-    choice = st.segmented_control(
-        t("res_filter"), options, format_func=lambda o: labels[o], key="bank_filter",
-        default="all", label_visibility="collapsed",
-    ) or "all"
+    with st.container(key="sv_filter"):
+        choice = st.segmented_control(
+            t("res_filter"), options, format_func=lambda o: labels[o], key="bank_filter",
+            default="all", label_visibility="collapsed",
+        ) or "all"
     shown = [x for x in bank_results if choice == "all" or x.get("status") == choice]
     shown.sort(key=lambda x: (STATUS_ORDER.get(x.get("status"), 4), x.get("interest_rate_from") or 99))
     with st.container(key="sv_banks"):
         if not shown:
             st.markdown(f'<div class="res-empty">{t("res_none_here")}</div>', unsafe_allow_html=True)
         for lender in shown:
-            dot = STATUS_DOT.get(lender.get("status"), "⚪")
-            status = t(f"res_st_{lender.get('status')}")
-            label = f"{dot}  **{lender['name']}**  ·  {status}  ·  {_rate_text(lender)}"
-            with st.expander(label):
-                if lender.get("status") != "meets":
-                    st.markdown(f'<div class="sv-why">{get_lender_key_reason(lender)}</div>', unsafe_allow_html=True)
-                _lender_rules(lender, last_checked)
+            status = lender.get("status")
+            label = f"**{lender['name']}**  ·  {t(f'res_st_{status}')}  ·  {_rate_text(lender)}"
+            with st.container(key=f"lend_{status}_{lender['id']}"):
+                with st.expander(label):
+                    if status != "meets":
+                        st.markdown(f'<div class="sv-why">{get_lender_key_reason(lender)}</div>', unsafe_allow_html=True)
+                    _lender_rules(lender, last_checked)
     disclaimer = meta.get("disclaimer_hi") if _lang_hi() and meta.get("disclaimer_hi") else meta.get("disclaimer", t("bank_disclaimer"))
     st.markdown(f'<div class="sv-disclaimer">{disclaimer}</div>', unsafe_allow_html=True)
 

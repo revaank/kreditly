@@ -1592,3 +1592,9 @@ HI.update({"res_from":"से","res_fit":"उपयुक्त","res_close_l":"
  "res_risk_down":"इन बदलावों से हमारा मॉडल लगभग {pts} अंक कम जोखिम देखता है।","res_risk_up":"इन बदलावों से हमारा मॉडल लगभग {pts} अंक ज़्यादा जोखिम देखता है।",
  "res_save_share":"सहेजें या शेयर करें","res_save_share_sub":"बैंक ले जाने के लिए सारांश डाउनलोड करें, या किसी भरोसेमंद व्यक्ति को भेजें।",
  "res_save_more":"अपने जवाब बदलें","res_save_more_sub":"जो भरा उसे बदलें, या नई जाँच शुरू करें।","res_rbi":"सुरक्षित रहें:"})
+
+# ---- Result sections: back link + clear headings ----
+EN.update({"res_back":"← Back to my result","res_sec_banks":"Compare all {n} lenders","res_sec_fixes":"How to improve your chances",
+ "res_sec_plan":"Try different amounts and months","res_sec_plan_sub":"See how your EMI and answer change before you apply.","res_sec_save":"Save or share your result"})
+HI.update({"res_back":"← मेरे परिणाम पर वापस","res_sec_banks":"सभी {n} ऋणदाताओं की तुलना करें","res_sec_fixes":"अपनी संभावना कैसे बढ़ाएँ",
+ "res_sec_plan":"अलग राशि और अवधि आज़माएँ","res_sec_plan_sub":"आवेदन से पहले देखें कि आपकी किस्त और जवाब कैसे बदलते हैं।","res_sec_save":"अपना परिणाम सहेजें या शेयर करें"})

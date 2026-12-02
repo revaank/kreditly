@@ -467,15 +467,17 @@ else:
         st.session_state["results_section_nav"] = label_of[pending]
     if st.session_state.get("results_section_nav") not in key_of:
         st.session_state["results_section_nav"] = label_of[st.session_state.get("results_section", "result")]
-    st.markdown('<div class="results-nav-wrapper">', unsafe_allow_html=True)
-    st.pills(t("section_label"), sec_labels, key="results_section_nav", label_visibility="collapsed")
-    st.markdown('</div>', unsafe_allow_html=True)
+    with st.container(key="res_nav"):
+        st.pills(t("section_label"), sec_labels, key="results_section_nav", label_visibility="collapsed")
     # pills can be deselected (value None) -> keep the last section
     chosen = st.session_state.get("results_section_nav")
     cur_sec = key_of.get(chosen, st.session_state.get("results_section", "result"))
     st.session_state.results_section = cur_sec
 
     _scroll_top_if_changed(f"results_{cur_sec}")
+
+    def _section_header(title: str, sub: str):
+        st.markdown(f'<div class="res-sec-title">{title}</div><div class="res-sec-sub">{sub}</div>', unsafe_allow_html=True)
 
     # ==================== Section 1: Your Result ====================
     if cur_sec == "result":
@@ -628,7 +630,7 @@ else:
     elif cur_sec == "banks":
         met_count = count_meets(bank_results)
         total_count = len(bank_results)
-        st.markdown(f"### {t('bank_summary', count=met_count, total=total_count)}")
+        _section_header(t("res_sec_banks", n=total_count), t("bank_summary", count=met_count, total=total_count))
         from src.sections_view import render_banks_section
         render_banks_section(bank_results)
 
@@ -637,8 +639,7 @@ else:
 
     # ==================== Section 3: Fixes ====================
     elif cur_sec == "fixes":
-        st.markdown(f"### {t('improve')}")
-        st.caption(t("fixes_subtitle"))
+        _section_header(t("res_sec_fixes"), t("fixes_subtitle"))
 
         # Action formatting helper
         def _format_action_title(change: dict, current_vals: dict) -> str:
@@ -697,6 +698,7 @@ else:
 
     # ==================== Section 4: Plan ====================
     elif cur_sec == "plan":
+        _section_header(t("res_sec_plan"), t("res_sec_plan_sub"))
         from src.sections_view import render_plan_compare, render_term_strip
         signature = tuple(values.get(k) for k in ("monthly_income", "annual_income", "loan_amount", "tenure_months", "existing_emi", "revol_util"))
         if st.session_state.get("whatif_signature") != signature:
@@ -819,8 +821,7 @@ else:
 
     # ==================== Section 5: Save ====================
     elif cur_sec == "save":
-        st.markdown(f"### {t('download')}")
-        st.caption(t("save_report_caption"))
+        _section_header(t("res_sec_save"), t("save_report_caption"))
 
         report = build_download_report(result, summary, ratio, bank_results)
 
